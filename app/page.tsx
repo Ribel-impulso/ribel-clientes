@@ -99,6 +99,8 @@ function Bloque({
   )
 }
 
+const GRUPO_WHATSAPP = 'https://chat.whatsapp.com/EwExsS6KfWQBst5kXAzFzi'
+
 export default function Landing() {
   return (
     <>
@@ -141,6 +143,23 @@ export default function Landing() {
         }
         .hero h1 span { color: var(--arena); }
         .hero-sub { font-size: 17px; font-weight: 500; color: var(--gris); max-width: 540px; margin: 0 auto; line-height: 1.6; }
+
+        .btn-grupo {
+          display: inline-flex; align-items: center; gap: 8px; margin-top: 24px;
+          padding: 13px 22px; background: var(--arena-claro); color: var(--arena-oscuro);
+          font-size: 14px; font-weight: 700; text-decoration: none; border-radius: 10px;
+          transition: background 0.2s;
+        }
+        .btn-grupo:hover { background: #e0e7ff; }
+
+        .grupo-section { padding: 40px 24px 0; }
+        .grupo-card {
+          max-width: 1100px; margin: 0 auto; background: var(--arena-claro);
+          border-radius: 24px; padding: 40px 48px; text-align: center;
+        }
+        .grupo-card h2 { font-size: clamp(22px, 3vw, 30px); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 10px; color: var(--negro); }
+        .grupo-card p { font-size: 16px; font-weight: 500; color: var(--gris); max-width: 520px; margin: 0 auto; line-height: 1.6; }
+        .grupo-card .btn-ver { display: inline-block; margin: 24px 0 0; padding: 15px 28px; }
 
         .bloque-section { padding: 40px 24px; background: var(--blanco); }
         .bloque-card {
@@ -198,9 +217,12 @@ export default function Landing() {
 
       <section className="hero">
         <Reveal>
-          <p className="hero-eyebrow">Para profesionales de la belleza y el bienestar</p>
+          <p className="hero-eyebrow">Para masajistas en formación o ya recibidos</p>
           <h1>Elegí por dónde <span>querés empezar</span></h1>
           <p className="hero-sub">Talleres, academia y la app para gestionar tu negocio, todo en un solo lugar.</p>
+          <a href={GRUPO_WHATSAPP} className="btn-grupo" target="_blank" rel="noopener noreferrer">
+            Sumate al grupo de WhatsApp
+          </a>
         </Reveal>
       </section>
 
@@ -261,6 +283,18 @@ export default function Landing() {
         href="/app-de-turnos"
         nota="Cancelás cuando quieras"
       />
+
+      <section className="grupo-section" id="grupo">
+        <Reveal>
+          <div className="grupo-card">
+            <h2>Enterate primero de las próximas fechas</h2>
+            <p>Sumate al grupo de WhatsApp y te avisamos cuando abrimos un nuevo taller en vivo.</p>
+            <a href={GRUPO_WHATSAPP} className="btn-ver" target="_blank" rel="noopener noreferrer">
+              Unirme al grupo
+            </a>
+          </div>
+        </Reveal>
+      </section>
 
       <footer>
         <p>©️ 2026 Ribel Gestión · <a href="mailto:hola@ribelgestion.com">hola@ribelgestion.com</a></p>
