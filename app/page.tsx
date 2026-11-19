@@ -217,7 +217,7 @@ export default function Landing() {
 
       <section className="hero">
         <Reveal>
-          <p className="hero-eyebrow">Para masajistas en formación o ya recibidos</p>
+          <p className="hero-eyebrow">Para profesionales de la belleza y el bienestar</p>
           <h1>Elegí por dónde <span>querés empezar</span></h1>
           <p className="hero-sub">Talleres, academia y la app para gestionar tu negocio, todo en un solo lugar.</p>
           <a href={GRUPO_WHATSAPP} className="btn-grupo" target="_blank" rel="noopener noreferrer">
@@ -260,9 +260,8 @@ export default function Landing() {
         boxMonto="$25.000"
         boxSub="USD 23 · un solo pago"
         boton="Quiero la Academia"
-        href="https://wa.me/5493492219089?text=Hola!%20Quiero%20info%20de%20la%20Academia%20Ribel"
-        nota="MercadoPago · PayPal · Tarjeta"
-        externo
+        href="https://talleres.ribelgestion.com/?academia=1"
+        nota="Pago por transferencia · Acceso de por vida"
       />
 
       <Bloque
