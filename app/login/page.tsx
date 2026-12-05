@@ -321,6 +321,12 @@ export default function Login() {
           width: 100%;
           max-width: 400px;
         }
+        .form-col {
+          order: 1;
+        }
+        .brand-panel {
+          order: 2;
+        }
         @media (min-width: 960px) {
           .shell {
             justify-content: center;
@@ -341,6 +347,10 @@ export default function Login() {
           }
           .form-col {
             flex: 0 0 400px;
+            order: 0;
+          }
+          .brand-panel {
+            order: 0;
           }
         }
         .feature-item {
