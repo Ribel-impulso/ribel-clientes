@@ -1,19 +1,19 @@
 'use client'
 import { useState } from 'react'
 import { supabase } from '../../lib/supabase'
-import WhatsAppFloatingButton from '../components/WhatsAppFloatingButton'
 
 type Vista = 'login' | 'registro' | 'recuperar'
 
 // Paleta y tipografía compartidas con el resto de la app.
-const INK = '#1B2420'
-const PAPER = '#F4EFE4'
-const PAPER_2 = '#FFFDF8'
-const BRASS = '#A87F4C'
-const BRASS_LIGHT = '#C9A876'
-const SAGE = '#5E7A5A'
-const LINE = '#DDD3BF'
-const MUTED = '#726B5C'
+const INK = '#332533'
+const PAPER = '#f7f2f7'
+const PAPER_2 = '#ffffff'
+const BRASS = '#6a4768'
+const BRASS_LIGHT = '#9b7099'
+const SAGE = '#176b45'
+const LINE = '#e9e1e9'
+const MUTED = '#6d5d6d'
+const FUENTE = "'Plus Jakarta Sans', sans-serif"
 
 export default function Login() {
   const [vista, setVista] = useState<Vista>('login')
@@ -36,11 +36,11 @@ export default function Login() {
   const inputStyle = {
     width: '100%',
     padding: '12px 14px',
-    borderRadius: '10px',
+    borderRadius: '8px',
     border: `1.5px solid ${LINE}`,
     marginBottom: '14px',
     fontSize: '14px',
-    fontFamily: "'Public Sans', sans-serif",
+    fontFamily: FUENTE,
     color: INK,
     backgroundColor: PAPER_2,
     boxSizing: 'border-box' as const,
@@ -53,7 +53,7 @@ export default function Login() {
     fontWeight: 600,
     color: INK,
     marginBottom: '6px',
-    fontFamily: "'Public Sans', sans-serif"
+    fontFamily: FUENTE
   }
 
   async function handleLogin() {
@@ -231,18 +231,14 @@ export default function Login() {
   return (
     <>
       <link
-        href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Public+Sans:wght@400;500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
         rel="stylesheet"
       />
       <style jsx>{`
         .shell {
           min-height: 100vh;
           background-color: ${PAPER};
-          background-image:
-            repeating-linear-gradient(0deg, transparent, transparent 27px, rgba(27,36,32,0.035) 28px),
-            radial-gradient(rgba(27,36,32,0.05) 1px, transparent 1px);
-          background-size: auto, 14px 14px;
-          font-family: 'Public Sans', sans-serif;
+          font-family: 'Plus Jakarta Sans', sans-serif;
           padding: 24px 16px 48px;
           display: flex;
           flex-direction: column;
@@ -263,7 +259,63 @@ export default function Login() {
           flex: 1;
         }
         .brand-panel {
+          display: block;
+          width: 100%;
+          max-width: 400px;
+          position: relative;
+          overflow: hidden;
+          border-radius: 10px;
+          padding: 26px 24px;
+          background: linear-gradient(135deg, #5a3a58 0%, #7d557b 55%, #9b7099 100%);
+          box-shadow: 0 12px 34px rgba(106,71,104,0.34);
+        }
+        .brand-panel::before {
+          content: '';
+          position: absolute;
+          right: -60px;
+          top: -60px;
+          width: 230px;
+          height: 230px;
+          border-radius: 50%;
+          background: rgba(255,255,255,0.10);
+          pointer-events: none;
+        }
+        .brand-panel::after {
+          content: '';
+          position: absolute;
+          left: 35%;
+          bottom: -90px;
+          width: 180px;
+          height: 180px;
+          border-radius: 50%;
+          background: rgba(255,255,255,0.07);
+          pointer-events: none;
+        }
+        .brand-panel > * {
+          position: relative;
+          z-index: 1;
+        }
+        .feat-list {
           display: none;
+        }
+        .pill-star {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          background: #fff;
+          color: #5a3a58;
+          font-weight: 700;
+          font-size: 11.5px;
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
+          border-radius: 99px;
+          padding: 6px 12px;
+          margin-bottom: 14px;
+        }
+        .pill-star::before {
+          content: '\\2605';
+          color: #c9893f;
+          font-size: 13px;
         }
         .form-col {
           width: 100%;
@@ -280,9 +332,12 @@ export default function Login() {
             gap: 64px;
           }
           .brand-panel {
-            display: block;
             flex: 1;
             max-width: 480px;
+            padding: 44px 40px;
+          }
+          .feat-list {
+            display: block;
           }
           .form-col {
             flex: 0 0 400px;
@@ -298,7 +353,7 @@ export default function Login() {
           width: 20px;
           height: 20px;
           border-radius: 50%;
-          background: rgba(94,122,90,0.12);
+          background: rgba(255,255,255,0.20);
           display: flex;
           align-items: center;
           justify-content: center;
@@ -318,12 +373,12 @@ export default function Login() {
               background: PAPER_2,
               border: `1px solid ${LINE}`,
               padding: '9px 16px 9px 12px',
-              borderRadius: '100px',
+              borderRadius: '6px',
               fontSize: '13px',
               fontWeight: 600,
               color: INK,
               cursor: 'pointer',
-              boxShadow: '0 2px 6px rgba(27,36,32,0.06)'
+              boxShadow: '0 2px 6px rgba(106,71,104,0.12)'
             }}
           >
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
@@ -335,55 +390,56 @@ export default function Login() {
 
         <div className="grid">
           <div className="brand-panel">
+            <span className="pill-star">15 días gratis · Sin cargar datos de pago</span>
             <h2
               style={{
-                fontFamily: "'Source Serif 4', serif",
+                fontFamily: FUENTE,
                 fontWeight: 700,
-                fontSize: '38px',
+                fontSize: 'clamp(24px, 3.4vw, 36px)',
                 lineHeight: 1.15,
-                color: INK,
-                margin: '0 0 20px',
+                color: '#ffffff',
+                margin: '0 0 16px',
                 letterSpacing: '-0.01em'
               }}
             >
               Tu negocio, tus turnos y tus finanzas en un solo lugar.
             </h2>
-            <p style={{ color: MUTED, fontSize: '15px', lineHeight: 1.6, margin: '0 0 32px', maxWidth: '420px' }}>
+            <p style={{ color: '#f3e9f3', fontSize: '15px', lineHeight: 1.6, margin: '0 0 28px', maxWidth: '420px' }}>
               Ribel Gestión te ayuda a organizar tu agenda, controlar ingresos y egresos, y llevar tu negocio con claridad, desde un panel privado.
             </p>
 
-            <div>
+            <div className="feat-list">
               <div className="feature-item">
                 <div className="feature-check">
-                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke={SAGE} strokeWidth="3">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="3">
                     <path d="M20 6L9 17l-5-5" />
                   </svg>
                 </div>
                 <div>
-                  <p style={{ margin: '0 0 2px', fontSize: '14px', fontWeight: 700, color: INK }}>Agenda y turnos</p>
-                  <p style={{ margin: 0, fontSize: '13px', color: MUTED }}>Organizá tu disponibilidad y evitá superposiciones.</p>
+                  <p style={{ margin: '0 0 2px', fontSize: '14px', fontWeight: 700, color: '#ffffff' }}>Agenda y turnos</p>
+                  <p style={{ margin: 0, fontSize: '13px', color: '#f3e9f3' }}>Organizá tu disponibilidad y evitá superposiciones.</p>
                 </div>
               </div>
               <div className="feature-item">
                 <div className="feature-check">
-                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke={SAGE} strokeWidth="3">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="3">
                     <path d="M20 6L9 17l-5-5" />
                   </svg>
                 </div>
                 <div>
-                  <p style={{ margin: '0 0 2px', fontSize: '14px', fontWeight: 700, color: INK }}>Finanzas claras</p>
-                  <p style={{ margin: 0, fontSize: '13px', color: MUTED }}>Registrá ingresos y egresos, y mirá tu balance al instante.</p>
+                  <p style={{ margin: '0 0 2px', fontSize: '14px', fontWeight: 700, color: '#ffffff' }}>Finanzas claras</p>
+                  <p style={{ margin: 0, fontSize: '13px', color: '#f3e9f3' }}>Registrá ingresos y egresos, y mirá tu balance al instante.</p>
                 </div>
               </div>
               <div className="feature-item">
                 <div className="feature-check">
-                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke={SAGE} strokeWidth="3">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="3">
                     <path d="M20 6L9 17l-5-5" />
                   </svg>
                 </div>
                 <div>
-                  <p style={{ margin: '0 0 2px', fontSize: '14px', fontWeight: 700, color: INK }}>Todo en un panel privado</p>
-                  <p style={{ margin: 0, fontSize: '13px', color: MUTED }}>Acceso exclusivo para vos, sin vueltas.</p>
+                  <p style={{ margin: '0 0 2px', fontSize: '14px', fontWeight: 700, color: '#ffffff' }}>Todo en un panel privado</p>
+                  <p style={{ margin: 0, fontSize: '13px', color: '#f3e9f3' }}>Acceso exclusivo para vos, sin vueltas.</p>
                 </div>
               </div>
             </div>
@@ -391,11 +447,12 @@ export default function Login() {
 
           <div className="form-col">
             <div style={{ marginBottom: '20px' }}>
+              <img src="/ribel-logo.png" alt="Ribel" style={{ height: '46px', width: 'auto', display: 'block', marginBottom: '14px' }} />
               <h1
                 style={{
-                  fontFamily: "'Source Serif 4', serif",
-                  fontWeight: 600,
-                  fontSize: '26px',
+                  fontFamily: FUENTE,
+                  fontWeight: 700,
+                  fontSize: '22px',
                   color: INK,
                   margin: '0 0 4px'
                 }}
@@ -411,8 +468,9 @@ export default function Login() {
               style={{
                 backgroundColor: PAPER_2,
                 border: `1px solid ${LINE}`,
-                borderRadius: '18px',
-                padding: '28px 24px'
+                borderRadius: '10px',
+                padding: '28px 24px',
+                boxShadow: '0 10px 30px rgba(106,71,104,0.14)'
               }}
             >
               <p
@@ -423,7 +481,7 @@ export default function Login() {
                   letterSpacing: '0.1em',
                   textTransform: 'uppercase',
                   color: BRASS,
-                  backgroundColor: 'rgba(168,127,76,0.1)',
+                  backgroundColor: 'rgba(106,71,104,0.1)',
                   padding: '5px 12px',
                   borderRadius: '100px',
                   margin: '0 0 16px'
@@ -436,7 +494,7 @@ export default function Login() {
 
               <h2
                 style={{
-                  fontFamily: "'Source Serif 4', serif",
+                  fontFamily: FUENTE,
                   fontWeight: 600,
                   fontSize: '24px',
                   color: INK,
@@ -451,7 +509,7 @@ export default function Login() {
 
               <p style={{ color: MUTED, margin: '0 0 24px', fontSize: '13.5px', lineHeight: 1.5 }}>
                 {vista === 'login' && 'Gestioná tus ingresos, turnos y agenda desde un solo lugar.'}
-                {vista === 'registro' && '15 días gratis, sin tarjeta.'}
+                {vista === 'registro' && '15 días gratis, sin cargar datos de pago.'}
                 {vista === 'recuperar' && !otpEnviado && 'Te enviamos un código de 6 dígitos a tu email.'}
                 {vista === 'recuperar' && otpEnviado && `Revisá el email que enviamos a ${email} y completá los datos.`}
               </p>
@@ -459,8 +517,8 @@ export default function Login() {
               {mensaje ? (
                 <div
                   style={{
-                    backgroundColor: '#EAF0E8',
-                    border: '1px solid #CFDDC9',
+                    backgroundColor: '#eaf3ee',
+                    border: '1px solid #c9dfd2',
                     borderRadius: '10px',
                     padding: '14px 16px',
                     marginBottom: '16px'
@@ -577,7 +635,7 @@ export default function Login() {
                   )}
 
                   {error && (
-                    <p style={{ color: '#B5573E', fontSize: '13px', marginBottom: '14px', fontWeight: 600 }}>{error}</p>
+                    <p style={{ color: '#b3342f', fontSize: '13px', marginBottom: '14px', fontWeight: 600 }}>{error}</p>
                   )}
 
                   <button
@@ -591,12 +649,12 @@ export default function Login() {
                     style={{
                       width: '100%',
                       padding: '14px',
-                      backgroundColor: cargando ? BRASS_LIGHT : INK,
-                      color: PAPER_2,
+                      background: cargando ? BRASS_LIGHT : 'linear-gradient(135deg, #5a3a58 0%, #7d557b 100%)',
+                      color: '#ffffff',
                       border: 'none',
-                      borderRadius: '10px',
+                      borderRadius: '6px',
                       fontSize: '14.5px',
-                      fontFamily: "'Public Sans', sans-serif",
+                      fontFamily: FUENTE,
                       cursor: cargando ? 'not-allowed' : 'pointer',
                       fontWeight: 600,
                       marginBottom: '18px'
@@ -657,7 +715,28 @@ export default function Login() {
         </div>
       </main>
 
-      <WhatsAppFloatingButton />
+      <a
+        href="https://wa.me/message/D2OSPHASBRUXE1"
+        target="_blank"
+        rel="noopener noreferrer"
+        style={{
+          position: 'fixed',
+          right: '16px',
+          bottom: '16px',
+          background: '#176b45',
+          color: '#fff',
+          borderRadius: '30px',
+          padding: '11px 18px',
+          fontSize: '13.6px',
+          fontWeight: 600,
+          fontFamily: FUENTE,
+          textDecoration: 'none',
+          boxShadow: '0 4px 14px rgba(0,0,0,0.2)',
+          zIndex: 20
+        }}
+      >
+        Soporte por WhatsApp
+      </a>
     </>
   )
 }
