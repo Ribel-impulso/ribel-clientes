@@ -12,17 +12,18 @@ import {
 } from './fichasConfig'
 import FirmasFicha from './FirmasFicha'
 
-// Misma paleta que el resto de la app.
-const INK = '#1B2420'
-const PAPER = '#F4EFE4'
-const PAPER_2 = '#FFFDF8'
-const BRASS = '#A87F4C'
-const BRASS_BG = 'rgba(168,127,76,0.1)'
-const SAGE = '#5E7A5A'
-const CLAY = '#A85A44'
-const LINE = '#DDD3BF'
-const MUTED = '#726B5C'
-const FONT_SANS = "'Public Sans', sans-serif"
+// Paleta Ribel: la misma de la landing de talleres (ciruela + lila + blanco).
+const INK = '#332533'                      // texto principal
+const ACCENT = '#6a4768'                   // ciruela: rubro activo
+const PAPER = '#f7f2f7'                    // lila muy claro: campos de solo lectura
+const PAPER_2 = '#ffffff'                  // blanco
+const BRASS = '#6a4768'                    // casillas marcadas, interruptores, "+ Agregar"
+const BRASS_BG = 'rgba(106,71,104,0.07)'
+const SAGE = '#6a4768'                     // "¡Ficha guardada!"
+const CLAY = '#a3303a'                     // errores y "Quitar"
+const LINE = '#e9e1e9'                     // bordes
+const MUTED = '#6d5d6d'                    // texto secundario
+const FONT_SANS = "var(--font-jakarta), 'Plus Jakarta Sans', sans-serif"
 
 type Datos = Record<string, any>
 
@@ -521,7 +522,7 @@ export default function FichaTecnicaCliente({
                             borderRadius: '8px',
                             maxHeight: '168px',
                             overflowY: 'auto',
-                            boxShadow: '0 6px 18px rgba(0,0,0,0.14)',
+                            boxShadow: '0 6px 18px rgba(51,37,51,0.12)',
                           }}
                         >
                           {coincidencias.map(n => (
@@ -698,8 +699,8 @@ export default function FichaTecnicaCliente({
                     style={{
                       padding: '7px 15px',
                       borderRadius: '100px',
-                      border: r === rubroActivo ? `1px solid ${INK}` : `1px solid ${LINE}`,
-                      backgroundColor: r === rubroActivo ? INK : PAPER_2,
+                      border: r === rubroActivo ? `1px solid ${ACCENT}` : `1px solid ${LINE}`,
+                      backgroundColor: r === rubroActivo ? ACCENT : PAPER_2,
                       color: r === rubroActivo ? PAPER_2 : MUTED,
                       fontFamily: FONT_SANS,
                       fontSize: '13px',
