@@ -2,16 +2,17 @@
 import { useState, useEffect } from 'react'
 import { supabase } from '../../lib/supabase'
 
-// Misma paleta que el resto de la app.
-const INK = '#1B2420'
-const PAPER = '#F4EFE4'
-const PAPER_2 = '#FFFDF8'
-const BRASS = '#A87F4C'
-const CLAY = '#A85A44'
-const LINE = '#DDD3BF'
-const MUTED = '#726B5C'
-const FONT_SERIF = "'Source Serif 4', serif"
-const FONT_SANS = "'Public Sans', sans-serif"
+// Paleta Ribel: la misma de la landing de talleres (ciruela + lila + blanco).
+const INK = '#332533'          // texto principal
+const ACCENT = '#6a4768'       // ciruela
+const PAPER = '#f7f2f7'        // lila muy claro: fondos suaves
+const PAPER_2 = '#ffffff'      // blanco
+const BRASS = '#6a4768'
+const CLAY = '#a3303a'         // errores y "Eliminar"
+const LINE = '#e9e1e9'         // bordes
+const MUTED = '#6d5d6d'        // texto secundario
+const FONT_SERIF = "var(--font-jakarta), 'Plus Jakarta Sans', sans-serif"
+const FONT_SANS = "var(--font-jakarta), 'Plus Jakarta Sans', sans-serif"
 
 interface BloqueoPersonal {
   id: string
@@ -170,7 +171,7 @@ export default function TabAgendaPersonal({ userId, card, btnPrimary, accesoRest
             .agp-campo-motivo { grid-area: motivo; }
           }
         `}</style>
-        <h2 style={{ color: INK, marginTop: 0, fontFamily: FONT_SERIF, fontWeight: 600, fontSize: '19px' }}>Bloqueos personales</h2>
+        <h2 style={{ color: INK, marginTop: 0, fontFamily: FONT_SERIF, fontWeight: 700, fontSize: '19px' }}>Bloqueos personales</h2>
         <p style={{ fontSize: '13px', color: MUTED, marginBottom: '16px' }}>
           Reservá horarios para trámites, turnos o compromisos personales. Estos bloqueos ocupan el horario en tu agenda, pero nunca se muestran ni se explican en la agenda pública de tus clientes: simplemente aparecen como no disponibles.
         </p>
@@ -214,7 +215,7 @@ export default function TabAgendaPersonal({ userId, card, btnPrimary, accesoRest
       </div>
 
       <div style={{ ...card, marginTop: '16px' }}>
-        <h2 style={{ color: INK, marginTop: 0, fontFamily: FONT_SERIF, fontWeight: 600, fontSize: '19px' }}>Notas</h2>
+        <h2 style={{ color: INK, marginTop: 0, fontFamily: FONT_SERIF, fontWeight: 700, fontSize: '19px' }}>Notas</h2>
         <p style={{ fontSize: '13px', color: MUTED, marginBottom: '16px' }}>
           Notas privadas para vos: recordatorios, pendientes o lo que necesites anotar.
         </p>
@@ -241,7 +242,7 @@ export default function TabAgendaPersonal({ userId, card, btnPrimary, accesoRest
                       style={textareaCampo}
                     />
                     <div style={{ display: 'flex', gap: '10px', marginTop: '8px' }}>
-                      <button onClick={protegido(() => guardarEdicion(n.id))} style={{ background: 'none', border: 'none', cursor: 'pointer', color: INK, fontSize: '13px', fontWeight: 700, fontFamily: FONT_SANS }}>Guardar</button>
+                      <button onClick={protegido(() => guardarEdicion(n.id))} style={{ background: 'none', border: 'none', cursor: 'pointer', color: ACCENT, fontSize: '13px', fontWeight: 700, fontFamily: FONT_SANS }}>Guardar</button>
                       <button onClick={cancelarEdicion} style={{ background: 'none', border: 'none', cursor: 'pointer', color: MUTED, fontSize: '13px', fontFamily: FONT_SANS }}>Cancelar</button>
                     </div>
                   </>
