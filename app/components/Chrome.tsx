@@ -42,6 +42,9 @@ nav.menu .cerrar { margin-bottom:8px; background:#fff; color:var(--plum); border
 footer.pie { border-top:1px solid var(--line); font-size:.78rem; color:var(--muted); margin-top:40px; }
 footer.pie .in { padding-block:20px 84px; }
 footer.pie a { color:var(--plum2); text-decoration:none; font-weight:600; }
+.access a.btn-login { background:var(--plum); color:#fff; border-radius:6px; padding:10px 18px; font-size:.78rem; letter-spacing:.04em; box-shadow:0 3px 10px #6a476840; transition:background .2s; }
+.access a.btn-login:hover { background:var(--plum2); }
+@media (max-width:520px) { .access a.btn-login { padding:9px 12px; font-size:.7rem; } }
 @media (max-width:520px) { .lg { height:46px; } .access a { padding:8px 5px; font-size:.68rem; } }
 `
 
@@ -62,7 +65,7 @@ export default function Chrome({ children, acceso }: { children: React.ReactNode
           <button className="burger" aria-label="Abrir menú" aria-expanded={abierto} onClick={() => setAbierto(true)}><i /></button>
           <a href="/" aria-label="Ribel"><img className="lg" src="/ribel-logo.png" alt="Ribel" /></a>
           {acceso === 'app' ? (
-            <span className="access"><a href={LOGIN_APP}>Iniciar sesión</a><span aria-hidden="true">|</span><a href={LOGIN_APP}>Probar gratis</a></span>
+            <span className="access"><a className="btn-login" href={LOGIN_APP}>Iniciar sesión</a></span>
           ) : (
             <span className="access"><a href={AULA}>Ya soy alumna</a><span aria-hidden="true">|</span><a href={AULA + '#registro'}>Registrarme</a></span>
           )}
