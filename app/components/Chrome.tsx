@@ -7,6 +7,7 @@ import { useEffect, useState } from 'react'
 const AULA = 'https://talleres.ribelgestion.com/aula.html'
 const TALLERES = 'https://talleres.ribelgestion.com'
 const GRUPO = 'https://chat.whatsapp.com/EwExsS6KfWQBst5kXAzFzi'
+const LOGIN_APP = '/login'
 const SOPORTE = 'https://wa.me/message/D2OSPHASBRUXE1'
 
 const CSS = `
@@ -44,7 +45,7 @@ footer.pie a { color:var(--plum2); text-decoration:none; font-weight:600; }
 @media (max-width:520px) { .lg { height:46px; } .access a { padding:8px 5px; font-size:.68rem; } }
 `
 
-export default function Chrome({ children }: { children: React.ReactNode }) {
+export default function Chrome({ children, acceso }: { children: React.ReactNode; acceso?: 'app' }) {
   const [abierto, setAbierto] = useState(false)
   useEffect(() => {
     const f = (e: KeyboardEvent) => { if (e.key === 'Escape') setAbierto(false) }
@@ -60,7 +61,11 @@ export default function Chrome({ children }: { children: React.ReactNode }) {
         <div className="in">
           <button className="burger" aria-label="Abrir menú" aria-expanded={abierto} onClick={() => setAbierto(true)}><i /></button>
           <a href="/" aria-label="Ribel"><img className="lg" src="/ribel-logo.png" alt="Ribel" /></a>
-          <span className="access"><a href={AULA}>Ya soy alumna</a><span aria-hidden="true">|</span><a href={AULA + '#registro'}>Registrarme</a></span>
+          {acceso === 'app' ? (
+            <span className="access"><a href={LOGIN_APP}>Iniciar sesión</a><span aria-hidden="true">|</span><a href={LOGIN_APP}>Probar gratis</a></span>
+          ) : (
+            <span className="access"><a href={AULA}>Ya soy alumna</a><span aria-hidden="true">|</span><a href={AULA + '#registro'}>Registrarme</a></span>
+          )}
         </div>
       </header>
       {abierto && (

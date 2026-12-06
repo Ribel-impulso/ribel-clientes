@@ -64,67 +64,6 @@ function NumeroAnimado({ end, suffix, label, desc, delay }: { end: number; suffi
   )
 }
 
-function FitCarousel() {
-  const slides = [
-    {
-      title: 'Es para vos si...',
-      mark: '✓',
-      markColor: 'var(--verde-ok)',
-      items: [
-        'Atendés clientes por turno (depilación, masajes, manicura, kinesiología, etc.)',
-        'Hoy anotás turnos en un cuaderno, papel o WhatsApp',
-        'Sos profesional independiente que gestiona su propio negocio',
-        'Querés dejar de perder tiempo reorganizando todo a mano',
-      ],
-    },
-    {
-      title: 'No es para vos si...',
-      mark: '✕',
-      markColor: '#c94b4b',
-      items: [
-        'Tenés varias sucursales o un equipo grande de empleados',
-        'Necesitás facturación electrónica integrada (todavía no la tenemos)',
-        'Buscás un sistema con control de stock o venta de productos',
-      ],
-    },
-  ]
-  const [index, setIndex] = useState(0)
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setIndex((i) => (i + 1) % slides.length)
-    }, 4500)
-    return () => clearInterval(timer)
-  }, [])
-  return (
-    <div className="fit-wrap">
-      <div className="fit-track" style={{ transform: `translateX(-${index * 100}%)` }}>
-        {slides.map((s, i) => (
-          <div className="fit-slide" key={i}>
-            <p className="fit-slide-title">{s.title}</p>
-            <ul className="fit-list">
-              {s.items.map((item, j) => (
-                <li key={j}>
-                  <span className="fit-mark" style={{ color: s.markColor, borderColor: s.markColor }}>{s.mark}</span>
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
-      <div className="carousel-dots">
-        {slides.map((_, i) => (
-          <span
-            key={i}
-            className={`carousel-dot ${i === index ? 'active' : ''}`}
-            onClick={() => setIndex(i)}
-          />
-        ))}
-      </div>
-    </div>
-  )
-}
-
 function VideoLite() {
   const [play, setPlay] = useState(false)
   return (
@@ -163,7 +102,7 @@ function FaqItem({ q, a }: { q: string; a: string }) {
 
 export default function Landing() {
   return (
-    <Chrome>
+    <Chrome acceso="app">
       <style>{`
         :root {
           --blanco: #ffffff;
@@ -367,10 +306,6 @@ export default function Landing() {
           </div>
           <p className="hero-nota">15 días de prueba gratis · Sin cargar datos de pago</p>
         </Reveal>
-
-        <Reveal delay={0.15}>
-          <FitCarousel />
-        </Reveal>
       </section>
 
       <section className="video-sec" id="video">
@@ -386,37 +321,6 @@ export default function Landing() {
             <span>Sin cargar datos de pago.</span>
           </div>
           <a href="/login" className="btn-primario">Probar gratis</a>
-        </div>
-      </section>
-
-      <section className="problema">
-        <Reveal>
-          <p className="section-eyebrow">La realidad sin un sistema</p>
-          <h2 className="section-title">Esto te quita tiempo y plata</h2>
-          <p className="section-sub">Gestionar un negocio de servicios a mano consume tiempo que podrías usar en atender clientes.</p>
-        </Reveal>
-        <div className="problema-grid">
-          <Reveal delay={0}>
-            <div className="problema-card">
-              <span className="problema-icon">📋</span>
-              <h4>Turnos en papel o WhatsApp</h4>
-              <p>Perdés tiempo confirmando y reorganizando manualmente cada cambio.</p>
-            </div>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <div className="problema-card">
-              <span className="problema-icon">💸</span>
-              <h4>No sabés cuánto ganás</h4>
-              <p>Los ingresos y gastos están dispersos y nunca tenés el número real a mano.</p>
-            </div>
-          </Reveal>
-          <Reveal delay={0.2}>
-            <div className="problema-card">
-              <span className="problema-icon">😮‍💨</span>
-              <h4>Información de clientes perdida</h4>
-              <p>Historial, preferencias y contacto de cada clienta en mil lugares distintos.</p>
-            </div>
-          </Reveal>
         </div>
       </section>
 
