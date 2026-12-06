@@ -5,17 +5,17 @@ import { generarPdfFicha } from './fichaPdf'
 import { nombreDelRubro } from './fichasConfig'
 import type { RubroId } from './fichasConfig'
 
-// Misma paleta que el resto de la app.
-const INK = '#1B2420'
-const PAPER = '#F4EFE4'
-const PAPER_2 = '#FFFDF8'
-const BRASS = '#A87F4C'
-const BRASS_BG = 'rgba(168,127,76,0.1)'
-const SAGE = '#5E7A5A'
-const CLAY = '#A85A44'
-const LINE = '#DDD3BF'
-const MUTED = '#726B5C'
-const FONT_SANS = "'Public Sans', sans-serif"
+// Paleta Ribel: la misma de la landing de talleres (ciruela + lila + blanco).
+const INK = '#332533'                      // texto principal y tinta de la firma
+const PAPER = '#f7f2f7'                    // lila muy claro: recuadro para firmar
+const PAPER_2 = '#ffffff'                  // blanco
+const BRASS = '#6a4768'                    // links "Borrar" y "Volver a firmar", aviso
+const BRASS_BG = 'rgba(106,71,104,0.07)'
+const SAGE = '#6a4768'                     // "Firmado el…", "¡Firmas guardadas!"
+const CLAY = '#a3303a'                     // errores
+const LINE = '#e9e1e9'                     // bordes
+const MUTED = '#6d5d6d'                    // texto secundario
+const FONT_SANS = "var(--font-jakarta), 'Plus Jakarta Sans', sans-serif"
 
 // Texto del consentimiento (se puede editar acá)
 const TEXTO_CONSENTIMIENTO =
