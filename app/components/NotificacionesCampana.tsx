@@ -148,25 +148,25 @@ export default function NotificacionesCampana({ onVerTurno, userId }: Props) {
   return (
     <div className="relative">
       <button onClick={abrirPanel} className="relative p-2">
-        <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-[#6a4768]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6 6 0 10-12 0v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
         </svg>
         {noLeidas > 0 && (
-          <span className="absolute top-1 right-1 bg-red-500 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center">
+          <span className="absolute top-1 right-1 bg-[#6a4768] text-white text-xs rounded-full h-4 w-4 flex items-center justify-center">
             {noLeidas}
           </span>
         )}
       </button>
 
       {abierto && (
-        <div className="fixed left-2 right-2 mt-2 bg-white rounded-xl shadow-lg border border-gray-100 z-50" style={{ top: '60px' }}>
-          <div className="p-4 border-b border-gray-100">
-            <h3 className="font-semibold text-gray-800">Notificaciones</h3>
+        <div className="fixed left-2 right-2 mt-2 bg-white rounded-xl shadow-lg border border-[#e9e1e9] z-50" style={{ top: '60px' }}>
+          <div className="p-4 border-b border-[#e9e1e9]">
+            <h3 className="font-bold text-[#332533]">Notificaciones</h3>
           </div>
           <div className="max-h-80 overflow-y-auto">
             {cumpleanosHoy.map(c => (
-              <div key={`cumple-${c.id}`} className="p-4 border-b border-gray-50" style={{ backgroundColor: '#FDF3E7' }}>
-                <p className="text-sm font-medium" style={{ color: '#A87F4C' }}>🎂 ¡Hoy es el cumpleaños de {c.nombre}!</p>
+              <div key={`cumple-${c.id}`} className="p-4 border-b border-[#f3edf3]" style={{ backgroundColor: '#f7f2f7' }}>
+                <p className="text-sm font-medium" style={{ color: '#6a4768' }}>🎂 ¡Hoy es el cumpleaños de {c.nombre}!</p>
                 <button
                   onClick={() => saludarCumpleanos(c)}
                   style={{ marginTop: '8px', backgroundColor: '#25D366', color: '#fff', border: 'none', borderRadius: '8px', padding: '6px 14px', fontSize: '12.5px', fontWeight: 700, cursor: 'pointer' }}
@@ -176,7 +176,7 @@ export default function NotificacionesCampana({ onVerTurno, userId }: Props) {
               </div>
             ))}
             {notificaciones.length === 0 && cumpleanosHoy.length === 0 ? (
-              <p className="text-sm text-gray-400 p-4 text-center">Sin notificaciones</p>
+              <p className="text-sm text-[#9a8a9a] p-4 text-center">Sin notificaciones</p>
             ) : (
               notificaciones.map(n => {
                 const esTurno = !!n.sesion_id && !!n.fecha_sesion
@@ -184,18 +184,18 @@ export default function NotificacionesCampana({ onVerTurno, userId }: Props) {
                   <div
                     key={n.id}
                     onClick={() => handleClickNotificacion(n)}
-                    className={`p-4 border-b border-gray-50 ${!n.leida ? 'bg-orange-50' : ''} ${esTurno ? 'cursor-pointer hover:bg-indigo-50' : ''}`}
+                    className={`p-4 border-b border-[#f3edf3] ${!n.leida ? 'bg-[#f7f2f7]' : ''} ${esTurno ? 'cursor-pointer hover:bg-[#efe6ef]' : ''}`}
                   >
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                       <div>
-                        <p className="text-sm font-medium text-gray-800">{n.titulo}</p>
-                        <p className="text-sm text-gray-600 mt-0.5">{n.mensaje}</p>
-                        <p className="text-xs text-gray-400 mt-1">
+                        <p className="text-sm font-semibold text-[#332533]">{n.titulo}</p>
+                        <p className="text-sm text-[#6d5d6d] mt-0.5">{n.mensaje}</p>
+                        <p className="text-xs text-[#9a8a9a] mt-1">
                           {new Date(n.created_at).toLocaleDateString('es-AR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}
                         </p>
                       </div>
                       {esTurno && (
-                        <span style={{ fontSize: '11px', color: '#4F46E5', fontWeight: 600, whiteSpace: 'nowrap', marginLeft: '8px', marginTop: '2px' }}>
+                        <span style={{ fontSize: '11px', color: '#6a4768', fontWeight: 600, whiteSpace: 'nowrap', marginLeft: '8px', marginTop: '2px' }}>
                           Ver turno →
                         </span>
                       )}
