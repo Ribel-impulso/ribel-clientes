@@ -4,20 +4,21 @@ import { useState, useEffect } from 'react';
 import { supabase } from '../../lib/supabase';
 import FichaModalHost, { FichaChip } from './FichaTurno';
 
-// Misma paleta que el resto de la app (ver page.tsx / login / TabTurnos).
-const INK = '#1B2420';
-const PAPER = '#F4EFE4';
-const PAPER_2 = '#FFFDF8';
-const BRASS = '#A87F4C';
-const BRASS_BG = 'rgba(168,127,76,0.1)';
-const SAGE = '#5E7A5A';
-const SAGE_BG = '#EAF0E8';
-const CLAY = '#A85A44';
-const CLAY_BG = '#F5E9E5';
-const LINE = '#DDD3BF';
-const MUTED = '#726B5C';
-const FONT_SERIF = "'Source Serif 4', serif";
-const FONT_SANS = "'Public Sans', sans-serif";
+// Paleta Ribel: la misma de la landing de talleres (ciruela + lila + blanco).
+const INK = '#332533';                       // texto principal
+const ACCENT = '#6a4768';                    // ciruela: botones, día elegido, turnos
+const PAPER = '#f7f2f7';                     // lila muy claro: fondos suaves
+const PAPER_2 = '#ffffff';                   // blanco: tarjetas
+const BRASS = '#6a4768';                     // hora del turno, seña, categorías
+const BRASS_BG = 'rgba(106,71,104,0.07)';
+const SAGE = '#6a4768';                      // horarios libres y "hoy"
+const SAGE_BG = '#f7f2f7';
+const CLAY = '#a3303a';                      // ocupado, bloqueado, borrar
+const CLAY_BG = '#fbeff0';
+const LINE = '#e9e1e9';                      // bordes
+const MUTED = '#6d5d6d';                     // texto secundario
+const FONT_SERIF = "var(--font-jakarta), 'Plus Jakarta Sans', sans-serif";
+const FONT_SANS = "var(--font-jakarta), 'Plus Jakarta Sans', sans-serif";
 
 interface Sesion {
   id: string;
@@ -504,12 +505,12 @@ function protegido<T extends (...args: any[]) => any>(fn: T): T {
       <div
         id={`turno-${s.id}`}
         style={{
-          border: pendienteSenia ? `2px solid ${BRASS}` : esResaltado ? `2px solid ${INK}` : `1px solid ${LINE}`,
+          border: pendienteSenia ? `2px solid ${BRASS}` : esResaltado ? `2px solid ${ACCENT}` : `1px solid ${LINE}`,
           borderRadius: '12px',
           padding: '12px 14px',
-          backgroundColor: pendienteSenia ? BRASS_BG : esResaltado ? '#F4EFE4' : PAPER_2,
+          backgroundColor: pendienteSenia ? BRASS_BG : esResaltado ? PAPER : PAPER_2,
           transition: 'all 0.3s ease',
-          boxShadow: esResaltado ? '0 0 0 4px rgba(27,36,32,0.08)' : 'none',
+          boxShadow: esResaltado ? '0 0 0 4px rgba(51,37,51,0.08)' : 'none',
           fontFamily: FONT_SANS
         }}
       >
@@ -580,7 +581,7 @@ function protegido<T extends (...args: any[]) => any>(fn: T): T {
           <div style={{ marginTop: '8px', paddingTop: '8px', borderTop: `1px solid ${LINE}`, display: 'flex', alignItems: 'center', gap: '10px' }}>
             <span style={{ fontSize: '12px', color: MUTED }}>Resta cobrar: <strong style={{ color: INK }}>${(s.monto - s.monto_senia).toLocaleString('es-AR')}</strong></span>
             <button onClick={protegido(() => cobrarDiferencia(s))}
-              style={{ fontSize: '12px', backgroundColor: INK, color: PAPER_2, border: 'none', borderRadius: '6px', padding: '4px 12px', cursor: 'pointer', fontWeight: 600, fontFamily: FONT_SANS }}>
+              style={{ fontSize: '12px', backgroundColor: ACCENT, color: PAPER_2, border: 'none', borderRadius: '6px', padding: '4px 12px', cursor: 'pointer', fontWeight: 600, fontFamily: FONT_SANS }}>
               Cobrar diferencia
             </button>
           </div>
@@ -637,10 +638,10 @@ function protegido<T extends (...args: any[]) => any>(fn: T): T {
       </div>
 
       {/* CALENDARIO */}
-      <div style={{ backgroundColor: PAPER_2, border: `1px solid ${LINE}`, borderRadius: '16px', boxShadow: '0 2px 10px rgba(27,36,32,0.05)', overflow: 'hidden', marginBottom: '20px' }}>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', backgroundColor: INK }}>
+      <div style={{ backgroundColor: PAPER_2, border: `1px solid ${LINE}`, borderRadius: '16px', boxShadow: '0 2px 10px rgba(51,37,51,0.05)', overflow: 'hidden', marginBottom: '20px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', backgroundColor: PAPER, borderBottom: `1px solid ${LINE}` }}>
           {DIAS_SEMANA.map((d) => (
-            <div key={d} style={{ textAlign: 'center', padding: '10px 0', fontSize: '12px', fontWeight: 600, color: PAPER_2 }}>{d}</div>
+            <div key={d} style={{ textAlign: 'center', padding: '10px 0', fontSize: '12px', fontWeight: 700, color: ACCENT }}>{d}</div>
           ))}
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: '1px', backgroundColor: LINE }}>
@@ -654,10 +655,10 @@ function protegido<T extends (...args: any[]) => any>(fn: T): T {
             const bloqueado = activo && diasBloqueados.includes(fecha);
             return (
               <div key={i} onClick={() => activo && setDiaSeleccionado(fecha)}
-                style={{ backgroundColor: bloqueado ? CLAY_BG : seleccionado ? '#F4EFE4' : esHoy ? SAGE_BG : PAPER_2, padding: '6px', cursor: activo ? 'pointer' : 'default', opacity: activo ? 1 : 0.3 }}>
+                style={{ backgroundColor: bloqueado ? CLAY_BG : seleccionado ? PAPER : esHoy ? SAGE_BG : PAPER_2, padding: '6px', cursor: activo ? 'pointer' : 'default', opacity: activo ? 1 : 0.3 }}>
                 {dia && (
                   <>
-                    <div style={{ fontSize: '13px', fontWeight: esHoy || seleccionado ? 700 : 400, color: seleccionado ? PAPER_2 : esHoy ? SAGE : INK, width: '24px', height: '24px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: seleccionado ? INK : esHoy ? SAGE_BG : 'transparent' }}>
+                    <div style={{ fontSize: '13px', fontWeight: esHoy || seleccionado ? 700 : 400, color: seleccionado ? PAPER_2 : esHoy ? SAGE : INK, width: '24px', height: '24px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: seleccionado ? ACCENT : esHoy ? SAGE_BG : 'transparent' }}>
                       {dia}
                     </div>
                     {tieneTurnos && (
@@ -676,7 +677,7 @@ function protegido<T extends (...args: any[]) => any>(fn: T): T {
 
       {/* DETALLE DEL DÍA */}
       {diaSeleccionado && (
-        <div style={{ backgroundColor: PAPER_2, border: `1px solid ${LINE}`, borderRadius: '16px', boxShadow: '0 2px 10px rgba(27,36,32,0.05)', padding: '20px' }}>
+        <div style={{ backgroundColor: PAPER_2, border: `1px solid ${LINE}`, borderRadius: '16px', boxShadow: '0 2px 10px rgba(51,37,51,0.05)', padding: '20px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
   <span style={{ fontSize: '15px', fontWeight: 700, color: INK, textTransform: 'capitalize', fontFamily: FONT_SERIF }}>{labelFecha}</span>
   <div style={{ display: 'flex', gap: '8px' }}>
@@ -690,7 +691,7 @@ function protegido<T extends (...args: any[]) => any>(fn: T): T {
       {diaEstaBloqueado ? 'Desbloquear día' : 'Bloquear día'}
     </button>
     {!diaEstaBloqueado && (
-      <button onClick={protegido(() => abrirNuevo())} style={{ backgroundColor: INK, color: PAPER_2, border: 'none', borderRadius: '8px', padding: '7px 14px', fontSize: '13px', fontWeight: 600, cursor: 'pointer', fontFamily: FONT_SANS }}>+ Turno</button>
+      <button onClick={protegido(() => abrirNuevo())} style={{ backgroundColor: ACCENT, color: PAPER_2, border: 'none', borderRadius: '8px', padding: '7px 14px', fontSize: '13px', fontWeight: 600, cursor: 'pointer', fontFamily: FONT_SANS }}>+ Turno</button>
     )}
   </div>
 </div>
@@ -786,7 +787,7 @@ function protegido<T extends (...args: any[]) => any>(fn: T): T {
       
       {/* MODAL WHATSAPP */}
       {modalWA && (
-        <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(27,36,32,0.45)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1100, padding: '16px' }}>
+        <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(51,37,51,0.45)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1100, padding: '16px' }}>
           <div style={{ backgroundColor: PAPER_2, borderRadius: '18px', border: `1px solid ${LINE}`, padding: '24px', width: '100%', maxWidth: '440px', fontFamily: FONT_SANS }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
               <span style={{ color: '#25D366', display: 'flex' }}><IconWhatsApp /></span>
@@ -809,7 +810,7 @@ function protegido<T extends (...args: any[]) => any>(fn: T): T {
 
       {/* MODAL TURNO */}
       {modalAbierto && (
-        <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(27,36,32,0.45)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000, padding: '16px' }}>
+        <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(51,37,51,0.45)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000, padding: '16px' }}>
           <div style={{ backgroundColor: PAPER_2, borderRadius: '18px', border: `1px solid ${LINE}`, padding: '24px', width: '100%', maxWidth: '480px', maxHeight: '90vh', overflowY: 'auto', fontFamily: FONT_SANS }}>
             <div style={{ fontSize: '18px', fontWeight: 700, marginBottom: '18px', color: INK, fontFamily: FONT_SERIF }}>{modoEdicion ? 'Editar turno' : 'Nuevo turno'}</div>
 
@@ -857,7 +858,7 @@ function protegido<T extends (...args: any[]) => any>(fn: T): T {
                 <>
                   <div onClick={() => { setServicioMenuAbierto(false); setCategoriaMenuAbierta(null); }}
                     style={{ position: 'fixed', inset: 0, zIndex: 10 }} />
-                  <div style={{ position: 'absolute', top: '100%', left: 0, right: 0, marginTop: '4px', backgroundColor: PAPER_2, border: `1px solid ${LINE}`, borderRadius: '10px', boxShadow: '0 8px 20px rgba(27,36,32,0.12)', maxHeight: '260px', overflowY: 'auto', zIndex: 20 }}>
+                  <div style={{ position: 'absolute', top: '100%', left: 0, right: 0, marginTop: '4px', backgroundColor: PAPER_2, border: `1px solid ${LINE}`, borderRadius: '10px', boxShadow: '0 8px 20px rgba(51,37,51,0.12)', maxHeight: '260px', overflowY: 'auto', zIndex: 20 }}>
 
                     {servicios.filter((s: any) => !s.categoria).map((s: any) => (
                       <div key={s.id}
@@ -989,7 +990,7 @@ function protegido<T extends (...args: any[]) => any>(fn: T): T {
 
             <div style={{ display: 'flex', gap: '10px', justifyContent: 'flex-end' }}>
               <button onClick={() => setModalAbierto(false)} style={{ border: `1px solid ${LINE}`, background: PAPER_2, color: INK, borderRadius: '8px', padding: '9px 18px', fontSize: '14px', cursor: 'pointer', fontFamily: FONT_SANS, fontWeight: 600 }}>Cancelar</button>
-              <button onClick={protegido(guardar)} style={{ backgroundColor: INK, color: PAPER_2, border: 'none', borderRadius: '8px', padding: '9px 18px', fontSize: '14px', fontWeight: 600, cursor: 'pointer', fontFamily: FONT_SANS }}>
+              <button onClick={protegido(guardar)} style={{ backgroundColor: ACCENT, color: PAPER_2, border: 'none', borderRadius: '8px', padding: '9px 18px', fontSize: '14px', fontWeight: 600, cursor: 'pointer', fontFamily: FONT_SANS }}>
                 {modoEdicion ? 'Guardar cambios' : 'Agendar turno'}
               </button>
             </div>

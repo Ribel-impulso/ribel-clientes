@@ -8,23 +8,21 @@ import TabFinanzas from '../components/TabFinanzas'
 import NotificacionesCampana from '../components/NotificacionesCampana'
 import TabAgendaPersonal from '../components/TabAgendaPersonal'
 
-// Paleta y tipografía compartidas con el login.
-// Recomendado: cuando tengas tiempo, mover esto a un archivo único
-// (ej. lib/theme.ts) e importarlo acá y en login/page.tsx, para no
-// tener las mismas constantes copiadas en dos archivos.
-const INK = '#1B2420'
-const PAPER = '#F4EFE4'
-const PAPER_2 = '#FFFDF8'
-const BRASS = '#A87F4C'
-const BRASS_LIGHT = '#C9A876'
-const SAGE = '#5E7A5A'
-const SAGE_BG = '#EAF0E8'
-const CLAY = '#A85A44'
-const CLAY_BG = '#F5E9E5'
-const LINE = '#DDD3BF'
-const MUTED = '#726B5C'
-const FONT_SERIF = "'Source Serif 4', serif"
-const FONT_SANS = "'Public Sans', sans-serif"
+// Paleta Ribel: la misma de la landing de talleres (ciruela + lila + blanco).
+const INK = '#332533'          // texto principal
+const ACCENT = '#6a4768'       // ciruela: botones y pestaña activa
+const PAPER = '#f7f2f7'        // lila muy claro: fondos suaves
+const PAPER_2 = '#ffffff'      // blanco: tarjetas
+const BRASS = '#6a4768'
+const BRASS_LIGHT = '#ddcfdd'
+const SAGE = '#6a4768'
+const SAGE_BG = '#f7f2f7'
+const CLAY = '#5a3a58'
+const CLAY_BG = '#f7f2f7'
+const LINE = '#e9e1e9'         // bordes
+const MUTED = '#6d5d6d'        // texto secundario
+const FONT_SERIF = "var(--font-jakarta), 'Plus Jakarta Sans', sans-serif"
+const FONT_SANS = "var(--font-jakarta), 'Plus Jakarta Sans', sans-serif"
 
 export default function Home() {
 const [pestanaActiva, setPestanaActiva] = useState<'configuracion' | 'turnos' | 'finanzas' | 'agenda' | 'agendaPersonal'>('agenda')
@@ -79,7 +77,7 @@ const [pestanaActiva, setPestanaActiva] = useState<'configuracion' | 'turnos' | 
     borderRadius: '16px',
     padding: '24px',
     marginBottom: '20px',
-    boxShadow: '0 2px 10px rgba(27,36,32,0.05)'
+    boxShadow: '0 2px 12px rgba(51,37,51,0.05)'
   }
   const input: React.CSSProperties = {
     padding: '11px 13px',
@@ -95,7 +93,7 @@ const [pestanaActiva, setPestanaActiva] = useState<'configuracion' | 'turnos' | 
   }
   const btnPrimary: React.CSSProperties = {
     padding: '11px 20px',
-    backgroundColor: INK,
+    backgroundColor: ACCENT,
     color: PAPER_2,
     border: 'none',
     borderRadius: '10px',
@@ -174,12 +172,12 @@ const [pestanaActiva, setPestanaActiva] = useState<'configuracion' | 'turnos' | 
     alignItems: 'center',
     gap: '7px',
     padding: '10px 16px',
-    border: `1px solid ${activa ? INK : LINE}`,
+    border: `1px solid ${activa ? ACCENT : LINE}`,
     borderRadius: '100px',
     cursor: 'pointer',
     fontFamily: FONT_SANS,
     fontWeight: 600,
-    backgroundColor: activa ? INK : PAPER_2,
+    backgroundColor: activa ? ACCENT : PAPER_2,
     color: activa ? PAPER_2 : MUTED,
     marginRight: '8px',
     fontSize: '13.5px',
@@ -458,17 +456,10 @@ if (config?.nombre_negocio) setNombreNegocio(config.nombre_negocio)
     <main style={{
       padding: '24px',
       fontFamily: FONT_SANS,
-      backgroundColor: PAPER,
-      backgroundImage:
-        'repeating-linear-gradient(0deg, transparent, transparent 27px, rgba(27,36,32,0.035) 28px), radial-gradient(rgba(27,36,32,0.05) 1px, transparent 1px)',
-      backgroundSize: 'auto, 14px 14px',
+      backgroundColor: '#ffffff',
+      color: INK,
       minHeight: '100vh'
     }}>
-
-      <link
-        href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Public+Sans:wght@400;500;600;700&display=swap"
-        rel="stylesheet"
-      />
 
 {accesoRestringido && (
   <div style={{
@@ -480,7 +471,7 @@ if (config?.nombre_negocio) setNombreNegocio(config.nombre_negocio)
       🔒 Tu período de prueba venció. Podés ver tu info, pero para agendar, cobrar o modificar necesitás activar un plan.
     </span>
     <button onClick={() => setMostrarModalUpgrade(true)} style={{
-      backgroundColor: INK, color: PAPER_2, border: 'none', padding: '7px 15px',
+      backgroundColor: ACCENT, color: PAPER_2, border: 'none', padding: '7px 15px',
       borderRadius: '8px', fontSize: '13px', fontWeight: 700, cursor: 'pointer'
     }}>Ver planes</button>
   </div>
@@ -504,7 +495,7 @@ if (config?.nombre_negocio) setNombreNegocio(config.nombre_negocio)
               : `Tu plan ${planActual.charAt(0).toUpperCase() + planActual.slice(1)} vence en ${diasRestantes} día${diasRestantes !== 1 ? 's' : ''}`}
           </span>
           <a href="/planes" style={{
-            backgroundColor: INK,
+            backgroundColor: ACCENT,
             color: PAPER_2,
             padding: '7px 15px',
             borderRadius: '8px',
@@ -574,8 +565,8 @@ if (config?.nombre_negocio) setNombreNegocio(config.nombre_negocio)
             gap: 4px;
             margin: 0 !important;
             padding: 6px 6px calc(6px + env(safe-area-inset-bottom)) !important;
-            background: #FFFDF8;
-            border-top: 1px solid #DDD3BF;
+            background: #ffffff;
+            border-top: 1px solid #e9e1e9;
             overflow: visible !important;
           }
           .barra-pestanas button {
@@ -699,7 +690,7 @@ nuevoServicioDuracion={nuevoServicioDuracion} setNuevoServicioDuracion={setNuevo
       </div>
       {mostrarModalUpgrade && (
   <div onClick={() => setMostrarModalUpgrade(false)} style={{
-    position: 'fixed', inset: 0, backgroundColor: 'rgba(27,36,32,0.55)',
+    position: 'fixed', inset: 0, backgroundColor: 'rgba(51,37,51,0.5)',
     display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000
   }}>
     <div onClick={e => e.stopPropagation()} style={{
@@ -711,7 +702,7 @@ nuevoServicioDuracion={nuevoServicioDuracion} setNuevoServicioDuracion={setNuevo
         Para seguir agendando, cobrando y gestionando tu negocio, activá un plan.
       </p>
       <a href="/planes" style={{
-        display: 'inline-block', backgroundColor: INK, color: PAPER_2,
+        display: 'inline-block', backgroundColor: ACCENT, color: PAPER_2,
         padding: '11px 24px', borderRadius: '10px', textDecoration: 'none',
         fontWeight: 700, marginTop: '10px'
       }}>Ver planes</a>
