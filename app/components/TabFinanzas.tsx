@@ -1,20 +1,21 @@
 'use client'
 import { useState } from 'react'
 
-// Misma paleta que el resto de la app.
-const INK = '#1B2420'
-const PAPER = '#F4EFE4'
-const PAPER_2 = '#FFFDF8'
-const BRASS = '#A87F4C'
-const BRASS_BG = 'rgba(168,127,76,0.1)'
-const SAGE = '#5E7A5A'
-const SAGE_BG = '#EAF0E8'
-const CLAY = '#A85A44'
-const CLAY_BG = '#F5E9E5'
-const LINE = '#DDD3BF'
-const MUTED = '#726B5C'
-const FONT_SERIF = "'Source Serif 4', serif"
-const FONT_SANS = "'Public Sans', sans-serif"
+// Paleta Ribel: la misma de la landing de talleres (ciruela + lila + blanco).
+const INK = '#332533'                      // texto principal
+const ACCENT = '#6a4768'                   // ciruela: links y balance total
+const PAPER = '#f7f2f7'                    // lila muy claro: fondos suaves
+const PAPER_2 = '#ffffff'                  // blanco: tarjetas
+const BRASS = '#9a6a2f'                    // dorado suave: etiqueta "personal"
+const BRASS_BG = 'rgba(201,137,63,0.12)'
+const SAGE = '#6a4768'                     // ingresos y balance positivo
+const SAGE_BG = '#f7f2f7'
+const CLAY = '#a3303a'                     // egresos, balance negativo, eliminar
+const CLAY_BG = '#fbeff0'
+const LINE = '#e9e1e9'                     // bordes
+const MUTED = '#6d5d6d'                    // texto secundario
+const FONT_SERIF = "var(--font-jakarta), 'Plus Jakarta Sans', sans-serif"
+const FONT_SANS = "var(--font-jakarta), 'Plus Jakarta Sans', sans-serif"
 
 const moneyStyle: React.CSSProperties = {
   fontFamily: FONT_SANS,
@@ -139,7 +140,7 @@ export default function TabFinanzas({
   return (
     <>
       <div style={card}>
-        <h2 style={{ color: INK, marginTop: 0, fontFamily: FONT_SERIF, fontWeight: 600, fontSize: '19px' }}>Registrar Ingreso / Egreso</h2>
+        <h2 style={{ color: INK, marginTop: 0, fontFamily: FONT_SERIF, fontWeight: 700, fontSize: '19px' }}>Registrar Ingreso / Egreso</h2>
         <input type="date" value={gastoFecha} onChange={e => setGastoFecha(e.target.value)} style={input} />
         <input placeholder="Descripción" value={gastoDescripcion} onChange={e => setGastoDescripcion(e.target.value)} style={{ ...input, width: '220px' }} />
         <input placeholder="Monto" type="number" value={gastoMonto} onChange={e => setGastoMonto(e.target.value)} style={{ ...input, width: '100px' }} />
@@ -156,7 +157,7 @@ export default function TabFinanzas({
       </div>
 
       <div style={card}>
-        <h2 style={{ color: INK, marginTop: 0, fontFamily: FONT_SERIF, fontWeight: 600, fontSize: '19px' }}>Resumen Ingresos y Egresos</h2>
+        <h2 style={{ color: INK, marginTop: 0, fontFamily: FONT_SERIF, fontWeight: 700, fontSize: '19px' }}>Resumen Ingresos y Egresos</h2>
         <input type="month" value={mesGastos} onChange={e => setMesGastos(e.target.value)} style={input} />
 
         {/* TOTAL GENERAL */}
@@ -169,8 +170,8 @@ export default function TabFinanzas({
             <p style={{ margin: '0 0 4px', color: CLAY, fontSize: '11px', fontWeight: 700, letterSpacing: '0.04em', textTransform: 'uppercase' }}>Egresos</p>
             <p style={{ margin: 0, fontSize: '22px', color: INK, ...moneyStyle }}>${totalEgresos}</p>
           </div>
-          <div style={{ backgroundColor: INK, borderRadius: '12px', padding: '16px', flex: 1, minWidth: '140px' }}>
-            <p style={{ margin: '0 0 4px', color: '#C9A876', fontSize: '11px', fontWeight: 700, letterSpacing: '0.04em', textTransform: 'uppercase' }}>Balance total</p>
+          <div style={{ backgroundColor: ACCENT, borderRadius: '12px', padding: '16px', flex: 1, minWidth: '140px' }}>
+            <p style={{ margin: '0 0 4px', color: '#ddcfdd', fontSize: '11px', fontWeight: 700, letterSpacing: '0.04em', textTransform: 'uppercase' }}>Balance total</p>
             <p style={{ margin: 0, fontSize: '22px', color: PAPER_2, ...moneyStyle }}>${balanceNeto}</p>
           </div>
         </div>
@@ -187,7 +188,7 @@ export default function TabFinanzas({
 
             <button
               onClick={() => setMostrarAhorro(!mostrarAhorro)}
-              style={{ background: 'none', border: 'none', cursor: 'pointer', color: BRASS, fontSize: '12px', fontWeight: 700, padding: 0, marginTop: '10px', fontFamily: FONT_SANS }}
+              style={{ background: 'none', border: 'none', cursor: 'pointer', color: ACCENT, fontSize: '12px', fontWeight: 700, padding: 0, marginTop: '10px', fontFamily: FONT_SANS }}
             >
               {mostrarAhorro ? '− Ocultar cálculo de ahorro / comisión' : '+ Calcular ahorro / comisión (opcional)'}
             </button>
@@ -234,7 +235,7 @@ export default function TabFinanzas({
         <div style={{ marginTop: '20px' }}>
           <button
             onClick={() => setMostrarMovimientos(!mostrarMovimientos)}
-            style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: '13px', color: BRASS, fontWeight: 700, padding: 0, fontFamily: FONT_SANS }}
+            style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: '13px', color: ACCENT, fontWeight: 700, padding: 0, fontFamily: FONT_SANS }}
           >
             {mostrarMovimientos ? '▲ Ocultar movimientos' : '▼ Ver movimientos'}
           </button>
@@ -271,7 +272,7 @@ export default function TabFinanzas({
                 <tbody>
                   {gastosFiltrados.map(g => (
                     editandoId === g.id ? (
-                      <tr key={g.id} style={{ backgroundColor: '#FBF7EE' }}>
+                      <tr key={g.id} style={{ backgroundColor: PAPER }}>
                         <td style={td}><input type="date" value={editFecha} onChange={e => setEditFecha(e.target.value)} style={{ ...filtroInputStyle, width: '100%' }} /></td>
                         <td style={td}><input value={editDescripcion} onChange={e => setEditDescripcion(e.target.value)} style={{ ...filtroInputStyle, width: '100%' }} /></td>
                         <td style={td}><input type="number" value={editMonto} onChange={e => setEditMonto(e.target.value)} style={{ ...filtroInputStyle, width: '90px' }} /></td>
