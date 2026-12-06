@@ -3,17 +3,17 @@ import { useState, useEffect } from 'react'
 import { supabase } from '../../lib/supabase'
 import { RUBROS, RubroId, esRubroValido } from './fichasConfig'
 
-// Misma paleta que el resto de la app.
-const INK = '#1B2420'
-const PAPER_2 = '#FFFDF8'
-const BRASS = '#A87F4C'
-const BRASS_BG = 'rgba(168,127,76,0.1)'
-const SAGE = '#5E7A5A'
-const CLAY = '#A85A44'
-const LINE = '#DDD3BF'
-const MUTED = '#726B5C'
-const FONT_SERIF = "'Source Serif 4', serif"
-const FONT_SANS = "'Public Sans', sans-serif"
+// Paleta Ribel: la misma de la landing de talleres (ciruela + lila + blanco).
+const INK = '#332533'                      // texto principal
+const PAPER_2 = '#ffffff'                  // blanco
+const BRASS = '#6a4768'                    // rubros elegidos
+const BRASS_BG = 'rgba(106,71,104,0.07)'
+const SAGE = '#6a4768'                     // "¡Rubros guardados!"
+const CLAY = '#a3303a'                     // errores
+const LINE = '#e9e1e9'                     // bordes
+const MUTED = '#6d5d6d'                    // texto secundario
+const FONT_SERIF = "var(--font-jakarta), 'Plus Jakarta Sans', sans-serif"
+const FONT_SANS = "var(--font-jakarta), 'Plus Jakarta Sans', sans-serif"
 
 export default function SelectorRubros({
   userId,
@@ -98,7 +98,7 @@ export default function SelectorRubros({
           color: INK,
           marginTop: 0,
           fontFamily: FONT_SERIF,
-          fontWeight: 600,
+          fontWeight: 700,
           fontSize: '19px',
         }}
       >
