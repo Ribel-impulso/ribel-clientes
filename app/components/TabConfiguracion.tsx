@@ -6,19 +6,20 @@ import 'react-phone-number-input/style.css'
 import SelectorRubros from './SelectorRubros'
 import FichaTecnicaCliente from './FichaTecnicaCliente'
 
-// Misma paleta que el resto de la app.
-const INK = '#1B2420'
-const PAPER = '#F4EFE4'
-const PAPER_2 = '#FFFDF8'
-const BRASS = '#A87F4C'
-const BRASS_BG = 'rgba(168,127,76,0.1)'
-const SAGE = '#5E7A5A'
-const SAGE_BG = '#EAF0E8'
-const CLAY = '#A85A44'
-const LINE = '#DDD3BF'
-const MUTED = '#726B5C'
-const FONT_SERIF = "'Source Serif 4', serif"
-const FONT_SANS = "'Public Sans', sans-serif"
+// Paleta Ribel: la misma de la landing de talleres (ciruela + lila + blanco).
+const INK = '#332533'                      // texto principal
+const ACCENT = '#6a4768'                   // ciruela: botones y pestaña activa
+const PAPER = '#f7f2f7'                    // lila muy claro: fondos suaves
+const PAPER_2 = '#ffffff'                  // blanco: tarjetas
+const BRASS = '#6a4768'                    // interruptores, días activos, categorías, seña
+const BRASS_BG = 'rgba(106,71,104,0.07)'
+const SAGE = '#6a4768'                     // mensajes de "¡Guardado!"
+const SAGE_BG = '#f7f2f7'
+const CLAY = '#a3303a'                     // errores, eliminar, agenda pausada
+const LINE = '#e9e1e9'                     // bordes
+const MUTED = '#6d5d6d'                    // texto secundario
+const FONT_SERIF = "var(--font-jakarta), 'Plus Jakarta Sans', sans-serif"
+const FONT_SANS = "var(--font-jakarta), 'Plus Jakarta Sans', sans-serif"
 
 const DIAS_SEMANA = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado']
 
@@ -134,7 +135,7 @@ function MiNegocio({
 
   return (
     <div style={card}>
-      <h2 style={{ color: INK, marginTop: 0, fontFamily: FONT_SERIF, fontWeight: 600, fontSize: '19px' }}>Mi Negocio</h2>
+      <h2 style={{ color: INK, marginTop: 0, fontFamily: FONT_SERIF, fontWeight: 700, fontSize: '19px' }}>Mi Negocio</h2>
       <p style={{ color: MUTED, fontSize: '13px', marginBottom: '16px' }}>
         Este nombre, logo y ubicación van a aparecer en tu agenda pública y en la vista previa cuando compartís el link.
       </p>
@@ -213,7 +214,7 @@ function CambiarPassword({ btnPrimary, inp }: { btnPrimary: React.CSSProperties,
 
   return (
     <>
-      <h2 style={{ color: INK, marginTop: 0, fontFamily: FONT_SERIF, fontWeight: 600, fontSize: '19px' }}>Cambiar Contraseña</h2>
+      <h2 style={{ color: INK, marginTop: 0, fontFamily: FONT_SERIF, fontWeight: 700, fontSize: '19px' }}>Cambiar Contraseña</h2>
       <input type="password" placeholder="Nueva contraseña" value={nuevaPassword} onChange={e => setNuevaPassword(e.target.value)} style={inp} />
       <input type="password" placeholder="Confirmar contraseña" value={confirmar} onChange={e => setConfirmar(e.target.value)} style={inp} />
       <br />
@@ -268,7 +269,7 @@ function CalendarioCumpleanos({ clientes, nombreNegocio, card }: { clientes: any
 
   return (
     <div style={card}>
-      <h2 style={{ color: INK, marginTop: 0, fontFamily: FONT_SERIF, fontWeight: 600, fontSize: '19px' }}>Cumpleaños de clientes</h2>
+      <h2 style={{ color: INK, marginTop: 0, fontFamily: FONT_SERIF, fontWeight: 700, fontSize: '19px' }}>Cumpleaños de clientes</h2>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
         <button onClick={() => cambiarMes(-1)} style={{ background: PAPER, border: `1px solid ${LINE}`, borderRadius: '8px', padding: '6px 14px', cursor: 'pointer', fontSize: '16px', color: INK }}>‹</button>
         <span style={{ fontWeight: 600, color: INK, fontFamily: FONT_SERIF }}>{MESES[mes]} {anio}</span>
@@ -288,7 +289,7 @@ function CalendarioCumpleanos({ clientes, nombreNegocio, card }: { clientes: any
                 textAlign: 'center', padding: '10px 4px', borderRadius: '8px', fontSize: '14px',
                 fontWeight: seleccionado ? 700 : tieneCumple ? 600 : 400,
                 cursor: tieneCumple ? 'pointer' : 'default',
-                backgroundColor: seleccionado ? INK : tieneCumple ? BRASS_BG : 'transparent',
+                backgroundColor: seleccionado ? ACCENT : tieneCumple ? BRASS_BG : 'transparent',
                 color: seleccionado ? PAPER_2 : tieneCumple ? BRASS : INK,
                 border: tieneCumple ? `1px solid ${BRASS}` : '1px solid transparent',
                 position: 'relative'
@@ -456,7 +457,7 @@ function SeccionDisponibilidad({ userId, card, btnPrimary, btnSecondary }: {
           .disp-btn-quitar { grid-area: quitar; justify-self: end; align-self: center; }
         }
       `}</style>
-      <h2 style={{ color: INK, marginTop: 0, fontFamily: FONT_SERIF, fontWeight: 600, fontSize: '19px' }}>Días y horarios de atención</h2>
+      <h2 style={{ color: INK, marginTop: 0, fontFamily: FONT_SERIF, fontWeight: 700, fontSize: '19px' }}>Días y horarios de atención</h2>
       <p style={{ fontSize: '13px', color: MUTED, marginBottom: '16px' }}>
         Configurá los días y horarios en los que atendés. Podés agregar tantos bloques como necesites por día (por ejemplo, para horario cortado con receso al mediodía).
       </p>
@@ -768,8 +769,8 @@ async function guardarEdicionServicio(id: string) {
     gap: '6px',
     padding: '8px 16px',
     borderRadius: '100px',
-    border: activa ? `1px solid ${INK}` : `1px solid ${LINE}`,
-    backgroundColor: activa ? INK : PAPER_2,
+    border: activa ? `1px solid ${ACCENT}` : `1px solid ${LINE}`,
+    backgroundColor: activa ? ACCENT : PAPER_2,
     color: activa ? PAPER_2 : MUTED,
     fontFamily: FONT_SANS,
     fontSize: '13px',
@@ -847,7 +848,7 @@ async function guardarEdicionServicio(id: string) {
       {subTab === 'clientes' && (
         <>
           <div style={card}>
-            <h2 style={{ color: INK, marginTop: 0, fontFamily: FONT_SERIF, fontWeight: 600, fontSize: '19px' }}>Agregar Cliente</h2>
+            <h2 style={{ color: INK, marginTop: 0, fontFamily: FONT_SERIF, fontWeight: 700, fontSize: '19px' }}>Agregar Cliente</h2>
             <input placeholder="Nombre" value={nombre} onChange={e => setNombre(e.target.value)} style={input} />
             <div style={phoneWrapper}>
               <PhoneInput
@@ -870,7 +871,7 @@ async function guardarEdicionServicio(id: string) {
 
           <div style={card}>
             <div style={{ display: 'flex', alignItems: 'center', marginBottom: '16px', gap: '10px' }}>
-              <h2 style={{ color: INK, margin: 0, fontFamily: FONT_SERIF, fontWeight: 600, fontSize: '19px' }}>Clientes ({clientes.length})</h2>
+              <h2 style={{ color: INK, margin: 0, fontFamily: FONT_SERIF, fontWeight: 700, fontSize: '19px' }}>Clientes ({clientes.length})</h2>
               <button onClick={() => setMostrarClientes(!mostrarClientes)} style={btnSecondary}>
                 {mostrarClientes ? 'Ocultar' : 'Ver'}
               </button>
@@ -883,7 +884,7 @@ async function guardarEdicionServicio(id: string) {
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '14px 16px', backgroundColor: PAPER }}>
                       <span style={{ fontWeight: 700, color: INK, fontSize: '15px', fontFamily: FONT_SANS }}>{c.nombre}</span>
                       <button onClick={() => toggleCliente(c.id)}
-                        style={{ backgroundColor: INK, color: PAPER_2, border: 'none', borderRadius: '8px', padding: '6px 16px', cursor: 'pointer', fontFamily: FONT_SANS, fontSize: '13px', fontWeight: 600 }}>
+                        style={{ backgroundColor: ACCENT, color: PAPER_2, border: 'none', borderRadius: '8px', padding: '6px 16px', cursor: 'pointer', fontFamily: FONT_SANS, fontSize: '13px', fontWeight: 600 }}>
                         {clienteAbierto === c.id ? 'Cerrar' : 'Ver'}
                       </button>
                     </div>
@@ -984,7 +985,7 @@ async function guardarEdicionServicio(id: string) {
       {subTab === 'servicios' && (
         <div style={card}>
           <div style={{ display: 'flex', alignItems: 'center', marginBottom: '12px', gap: '10px' }}>
-            <h2 style={{ color: INK, margin: 0, fontFamily: FONT_SERIF, fontWeight: 600, fontSize: '19px' }}>Servicios ({servicios.length})</h2>
+            <h2 style={{ color: INK, margin: 0, fontFamily: FONT_SERIF, fontWeight: 700, fontSize: '19px' }}>Servicios ({servicios.length})</h2>
             <button onClick={() => setMostrarServicios(!mostrarServicios)} style={btnSecondary}>
               {mostrarServicios ? 'Ocultar' : 'Ver'}
             </button>
@@ -1090,7 +1091,7 @@ async function guardarEdicionServicio(id: string) {
       {subTab === 'reservas' && (
         <>
           <div style={card}>
-            <h2 style={{ color: INK, marginTop: 0, fontFamily: FONT_SERIF, fontWeight: 600, fontSize: '19px' }}>Pausar agenda pública</h2>
+            <h2 style={{ color: INK, marginTop: 0, fontFamily: FONT_SERIF, fontWeight: 700, fontSize: '19px' }}>Pausar agenda pública</h2>
             <p style={{ color: MUTED, fontSize: '13px', marginBottom: '16px' }}>
               Si la pausás, tus clientes van a ver un aviso de que no hay turnos disponibles por el momento, sin poder reservar. Podés reactivarla cuando quieras.
             </p>
@@ -1118,7 +1119,7 @@ async function guardarEdicionServicio(id: string) {
           </div>
 
           <div style={card}>
-  <h2 style={{ color: INK, marginTop: 0, fontFamily: FONT_SERIF, fontWeight: 600, fontSize: '19px' }}>Seña para reservas online</h2>
+  <h2 style={{ color: INK, marginTop: 0, fontFamily: FONT_SERIF, fontWeight: 700, fontSize: '19px' }}>Seña para reservas online</h2>
   <p style={{ color: MUTED, fontSize: '13px', marginBottom: '16px' }}>
     Si la activás, tus clientes van a tener que transferir la seña para confirmar el turno desde tu agenda pública.
   </p>
@@ -1155,7 +1156,7 @@ async function guardarEdicionServicio(id: string) {
 </div>
 
           <div style={card}>
-            <h2 style={{ color: INK, marginTop: 0, fontFamily: FONT_SERIF, fontWeight: 600, fontSize: '19px' }}>Mi link de agenda</h2>
+            <h2 style={{ color: INK, marginTop: 0, fontFamily: FONT_SERIF, fontWeight: 700, fontSize: '19px' }}>Mi link de agenda</h2>
             <p style={{ color: MUTED, fontSize: '13px', marginBottom: '12px' }}>
               Compartí este link con tus clientes para que puedan reservar su turno online.
             </p>
