@@ -1,19 +1,20 @@
 'use client'
 import { useState } from 'react'
 
-// Misma paleta que el resto de la app (ver page.tsx / login).
-// Cuando tengas un archivo de tema centralizado, esto se importa de ahí.
-const INK = '#1B2420'
-const PAPER_2 = '#FFFDF8'
-const BRASS = '#A87F4C'
-const SAGE = '#5E7A5A'
-const SAGE_BG = '#EAF0E8'
-const CLAY = '#A85A44'
-const CLAY_BG = '#F5E9E5'
-const LINE = '#DDD3BF'
-const MUTED = '#726B5C'
-const FONT_SERIF = "'Source Serif 4', serif"
-const FONT_SANS = "'Public Sans', sans-serif"
+// Paleta Ribel: la misma de la landing de talleres (ciruela + lila + blanco).
+const INK = '#332533'          // texto principal
+const ACCENT = '#6a4768'       // ciruela
+const PAPER = '#f7f2f7'        // lila muy claro: fondos suaves
+const PAPER_2 = '#ffffff'      // blanco: tarjetas
+const BRASS = '#6a4768'        // links "Ver turnos", notas, seña
+const SAGE = '#6a4768'         // títulos de las cajitas de efectivo/transferencia
+const SAGE_BG = '#f7f2f7'
+const CLAY = '#a3303a'         // "Eliminar"
+const CLAY_BG = '#fbeff0'
+const LINE = '#e9e1e9'         // bordes
+const MUTED = '#6d5d6d'        // texto secundario
+const FONT_SERIF = "var(--font-jakarta), 'Plus Jakarta Sans', sans-serif"
+const FONT_SANS = "var(--font-jakarta), 'Plus Jakarta Sans', sans-serif"
 
 const moneyStyle: React.CSSProperties = {
   fontFamily: FONT_SANS,
@@ -139,7 +140,7 @@ export default function TabTurnos({
     <>
       {/* 1. RESUMEN DEL MES */}
       <div style={card}>
-        <h2 style={{ color: INK, marginTop: 0, fontFamily: FONT_SERIF, fontWeight: 600, fontSize: '19px' }}>Resumen del mes</h2>
+        <h2 style={{ color: INK, marginTop: 0, fontFamily: FONT_SERIF, fontWeight: 700, fontSize: '19px' }}>Resumen del mes</h2>
         <input type="month" value={mesSeleccionado} onChange={e => setMesSeleccionado(e.target.value)} style={input} />
         <div style={{ display: 'flex', gap: '12px', marginTop: '12px', flexWrap: 'wrap' }}>
           <div style={{ backgroundColor: SAGE_BG, borderRadius: '12px', padding: '16px', flex: 1, minWidth: '140px' }}>
@@ -150,12 +151,12 @@ export default function TabTurnos({
             <p style={{ margin: '0 0 4px', color: SAGE, fontSize: '11px', fontWeight: 700, letterSpacing: '0.04em', textTransform: 'uppercase' }}>Transferencia</p>
             <p style={{ margin: 0, fontSize: '22px', color: INK, ...moneyStyle }}>${totalTransferencia}</p>
           </div>
-          <div style={{ backgroundColor: INK, borderRadius: '12px', padding: '16px', flex: 1, minWidth: '140px' }}>
-            <p style={{ margin: '0 0 4px', color: '#C9A876', fontSize: '11px', fontWeight: 700, letterSpacing: '0.04em', textTransform: 'uppercase' }}>Total</p>
+          <div style={{ backgroundColor: ACCENT, borderRadius: '12px', padding: '16px', flex: 1, minWidth: '140px' }}>
+            <p style={{ margin: '0 0 4px', color: '#ddcfdd', fontSize: '11px', fontWeight: 700, letterSpacing: '0.04em', textTransform: 'uppercase' }}>Total</p>
             <p style={{ margin: 0, fontSize: '22px', color: PAPER_2, ...moneyStyle }}>${totalMes}</p>
           </div>
         </div>
-        <div style={{ backgroundColor: '#F4EFE4', border: `1px solid ${LINE}`, borderRadius: '12px', padding: '16px', marginTop: '12px' }}>
+        <div style={{ backgroundColor: PAPER, border: `1px solid ${LINE}`, borderRadius: '12px', padding: '16px', marginTop: '12px' }}>
           <p style={{ margin: '0 0 4px', color: MUTED, fontSize: '11px', fontWeight: 700, letterSpacing: '0.04em', textTransform: 'uppercase' }}>Cuenta corriente</p>
           <p style={{ margin: 0, fontSize: '22px', color: INK, ...moneyStyle }}>${totalCuentaCorriente}</p>
         </div>
@@ -163,7 +164,7 @@ export default function TabTurnos({
 
       {/* 2. TURNOS DEL MES */}
       <div style={card}>
-        <h2 style={{ color: INK, marginTop: 0, fontFamily: FONT_SERIF, fontWeight: 600, fontSize: '19px' }}>Turnos de {mesSeleccionado}</h2>
+        <h2 style={{ color: INK, marginTop: 0, fontFamily: FONT_SERIF, fontWeight: 700, fontSize: '19px' }}>Turnos de {mesSeleccionado}</h2>
         <button onClick={() => setMostrarTurnos(!mostrarTurnos)} style={toggleLinkStyle}>
           {mostrarTurnos ? '▲ Ocultar turnos' : '▼ Ver turnos'}
         </button>
@@ -184,7 +185,7 @@ export default function TabTurnos({
             <tbody>
               {sesiones.filter(s => s.fecha?.startsWith(mesSeleccionado)).map(s => (
                 editandoId === s.id ? (
-                  <tr key={s.id} style={{ backgroundColor: '#FBF7EE' }}>
+                  <tr key={s.id} style={{ backgroundColor: PAPER }}>
                     <td style={td}>{s.clientes?.nombre}</td>
                     <td style={td}><input type="date" value={editFecha} onChange={e => setEditFecha(e.target.value)} style={{ ...input, marginBottom: 0 }} /></td>
                     <td style={td}><input value={editServicio} onChange={e => setEditServicio(e.target.value)} style={{ ...input, marginBottom: 0 }} /></td>
@@ -246,7 +247,7 @@ export default function TabTurnos({
                       </td>
                     </tr>
                     {notaAbiertaId === s.id && s.notas_clinicas && (
-                      <tr key={`${s.id}-nota`} style={{ backgroundColor: '#FBF7EE' }}>
+                      <tr key={`${s.id}-nota`} style={{ backgroundColor: PAPER }}>
                         <td style={{ ...td, fontStyle: 'italic', color: INK }} colSpan={8}>
                           {s.notas_clinicas}
                         </td>
@@ -262,7 +263,7 @@ export default function TabTurnos({
 
       {/* 3. HISTORIAL POR CLIENTE */}
       <div style={card}>
-        <h2 style={{ color: INK, marginTop: 0, fontFamily: FONT_SERIF, fontWeight: 600, fontSize: '19px' }}>Historial por cliente</h2>
+        <h2 style={{ color: INK, marginTop: 0, fontFamily: FONT_SERIF, fontWeight: 700, fontSize: '19px' }}>Historial por cliente</h2>
         <input
           placeholder="Buscar cliente..."
           value={clienteHistorial}
@@ -325,7 +326,7 @@ export default function TabTurnos({
                         </td>
                       </tr>
                       {notaAbiertaHistorialId === s.id && s.notas_clinicas && (
-                        <tr key={`${s.id}-nota`} style={{ backgroundColor: '#FBF7EE' }}>
+                        <tr key={`${s.id}-nota`} style={{ backgroundColor: PAPER }}>
                           <td style={{ ...td, fontStyle: 'italic', color: INK }} colSpan={5}>
                             {s.notas_clinicas}
                           </td>
@@ -345,7 +346,7 @@ export default function TabTurnos({
 
       {/* 4. SERVICIOS DEL MES */}
       <div style={card}>
-        <h2 style={{ color: INK, marginTop: 0, fontFamily: FONT_SERIF, fontWeight: 600, fontSize: '19px' }}>Servicios del mes</h2>
+        <h2 style={{ color: INK, marginTop: 0, fontFamily: FONT_SERIF, fontWeight: 700, fontSize: '19px' }}>Servicios del mes</h2>
         {rankingServicios.length === 0 ? (
           <p style={{ color: MUTED, fontSize: '14px' }}>No hay turnos este mes.</p>
         ) : (
@@ -365,7 +366,7 @@ export default function TabTurnos({
               ))}
             </tbody>
             <tfoot>
-              <tr style={{ backgroundColor: '#F4EFE4', fontWeight: 700 }}>
+              <tr style={{ backgroundColor: PAPER, fontWeight: 700 }}>
                 <td style={{ ...td, fontWeight: 700 }}>Total</td>
                 <td style={{ ...td, ...moneyStyle }}>
                   {rankingServicios.reduce((acc, [, cantidad]) => acc + (cantidad as number), 0)}
