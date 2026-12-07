@@ -156,8 +156,21 @@ export default function TabAgenda({ userId, turnoResaltado, fechaInicial, onTurn
 
   useEffect(() => {
     const cargarDatos = async () => {
-      const { data: dataClientes } = await supabase.from('clientes').select('id, nombre, whatsapp').eq('user_id', userId).order('nombre');
-      if (dataClientes) setClientes(dataClientes);
+      // Clientes de a 1000, para no perder ninguno si son muchos
+      const todosClientes: Cliente[] = [];
+      for (let desde = 0; ; desde += 1000) {
+        const { data: dataClientes, error: errClientes } = await supabase
+          .from('clientes')
+          .select('id, nombre, whatsapp')
+          .eq('user_id', userId)
+          .order('nombre')
+          .order('id')
+          .range(desde, desde + 999);
+        if (errClientes || !dataClientes) break;
+        todosClientes.push(...(dataClientes as Cliente[]));
+        if (dataClientes.length < 1000) break;
+      }
+      setClientes(todosClientes);
       const { data: dataServicios } = await supabase.from('servicios').select('id, nombre, duracion, precio, porcentaje_senia, categoria').eq('user_id', userId).order('nombre');
       if (dataServicios) setServicios(dataServicios);
       if (userId) {
@@ -336,6 +349,18 @@ const slotsVisibles = slotsDelDia.filter(slot => {
     b => !slotsDelDia.includes(b.hora_inicio.substring(0, 5))
   );
 
+  // Turnos que no entran en ningún lugar de la lista de horarios:
+  // los que no tienen hora, y los que se superponen con otro turno
+  // (dos turnos a la misma hora). Antes se contaban en el calendario
+  // pero no se mostraban; ahora van en una sección aparte.
+  const idsMostrados = new Set<string>();
+  slotsVisibles.forEach(slot => {
+    const s = sesionEnSlot(slot);
+    if (s && s.horario?.substring(0, 5) === slot) idsMostrados.add(s.id);
+  });
+  sesionesForaDeSlot.forEach(s => idsMostrados.add(s.id));
+  const sesionesSinMostrar = sesionesSeleccionadas.filter(s => !idsMostrados.has(s.id));
+
   const abrirNuevo = (horario?: string) => {
     setSesionEditando({
       fecha: diaSeleccionado ?? '',
@@ -396,12 +421,22 @@ const slotsVisibles = slotsDelDia.filter(slot => {
       const srv = servicios.find((s: any) => s.nombre === sesionEditando.tipo_masaje);
       duracionFinal = srv?.duracion ?? null;
     }
-    if (modoEdicion && sesionEditando.id) {
-      const { id, ...datos } = sesionEditando;
-      await supabase.from('sesiones').update({ ...datos, duracion: duracionFinal }).eq('id', id).eq('user_id', userId);
-    } else {
-      const { id, ...datos } = sesionEditando;
-      await supabase.from('sesiones').insert({ ...datos, duracion: duracionFinal, user_id: userId });
+    // Un campo vacío ('') no es una hora ni una fecha válida para la base de datos:
+    // se guarda como "sin dato" (null). Antes, un turno sin hora se rechazaba
+    // en silencio y la ventana se cerraba como si se hubiera guardado.
+    const { id, ...resto } = sesionEditando;
+    const datos = {
+      ...resto,
+      horario: resto.horario ? resto.horario : null,
+      fecha_senia: resto.fecha_senia ? resto.fecha_senia : null,
+      duracion: duracionFinal,
+    };
+    const { error } = modoEdicion && id
+      ? await supabase.from('sesiones').update(datos).eq('id', id).eq('user_id', userId)
+      : await supabase.from('sesiones').insert({ ...datos, user_id: userId });
+    if (error) {
+      alert('No se pudo guardar el turno: ' + error.message);
+      return;
     }
     setModalAbierto(false);
     await recargar();
@@ -759,6 +794,16 @@ function protegido<T extends (...args: any[]) => any>(fn: T): T {
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                     {sesionesForaDeSlot.map(s => <TarjetaTurno key={s.id} s={s} />)}
                     {bloqueosForaDeSlot.map(b => <TarjetaBloqueo key={b.id} b={b} />)}
+                  </div>
+                </div>
+              )}
+
+              {sesionesSinMostrar.length > 0 && (
+                <div style={{ marginTop: '16px', paddingTop: '16px', borderTop: `1px solid ${LINE}` }}>
+                  <p style={{ fontSize: '12px', color: CLAY, fontWeight: 700, marginBottom: '4px' }}>Turnos sin hora o superpuestos</p>
+                  <p style={{ fontSize: '12px', color: MUTED, marginTop: 0, marginBottom: '8px' }}>Revisalos y corregí la hora con el lápiz para que queden en su lugar.</p>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                    {sesionesSinMostrar.map(s => <TarjetaTurno key={s.id} s={s} />)}
                   </div>
                 </div>
               )}
