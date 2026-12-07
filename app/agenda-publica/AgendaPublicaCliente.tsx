@@ -3,20 +3,22 @@ import { useState, useEffect } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { supabase } from '../../lib/supabase'
 
-// Misma paleta que el resto de la app.
-const INK = '#1B2420'
-const PAPER = '#F4EFE4'
-const PAPER_2 = '#FFFDF8'
-const BRASS = '#A87F4C'
-const BRASS_BG = 'rgba(168,127,76,0.1)'
-const SAGE = '#5E7A5A'
-const SAGE_BG = '#EAF0E8'
-const CLAY = '#A85A44'
-const CLAY_BG = '#F5E9E5'
-const LINE = '#DDD3BF'
-const MUTED = '#726B5C'
-const FONT_SERIF = "'Source Serif 4', serif"
-const FONT_SANS = "'Public Sans', sans-serif"
+// Paleta Ribel: la misma de la landing de talleres (ciruela + lila + blanco).
+const INK = '#332533'                      // texto principal
+const ACCENT = '#6a4768'                   // ciruela: botones, día y horario elegidos
+const PAPER = '#f7f2f7'                    // lila muy claro: fondos suaves
+const PAPER_2 = '#ffffff'                  // blanco
+const BRASS = '#6a4768'                    // categorías, seña, "← Volver"
+const BRASS_BG = 'rgba(106,71,104,0.07)'
+const SAGE = '#6a4768'                     // horarios libres, "¡Turno registrado!"
+const SAGE_BG = '#f7f2f7'
+const CLAY = '#a3303a'                     // errores
+const CLAY_BG = '#fbeff0'
+const LINE = '#e9e1e9'                     // bordes
+const MUTED = '#6d5d6d'                    // texto secundario
+const APAGADO = '#c9bcc9'                  // días pasados o sin atención
+const FONT_SERIF = "var(--font-jakarta), 'Plus Jakarta Sans', sans-serif"
+const FONT_SANS = "var(--font-jakarta), 'Plus Jakarta Sans', sans-serif"
 
 const MESES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre']
 const DIAS_SEMANA_CORTO = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb']
@@ -305,18 +307,16 @@ export default function AgendaPublicaCliente({ profesionalIdProp }: { profesiona
 
   const container: React.CSSProperties = {
     fontFamily: FONT_SANS,
-    backgroundColor: PAPER,
-    backgroundImage: 'repeating-linear-gradient(0deg, transparent, transparent 27px, rgba(27,36,32,0.035) 28px), radial-gradient(rgba(27,36,32,0.05) 1px, transparent 1px)',
-    backgroundSize: 'auto, 14px 14px',
+    backgroundColor: PAPER_2,
     minHeight: '100vh',
     display: 'flex',
     flexDirection: 'column',
     alignItems: 'center'
   }
   const contenido: React.CSSProperties = { width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '0 16px 32px' }
-  const card: React.CSSProperties = { backgroundColor: PAPER_2, border: `1px solid ${LINE}`, borderRadius: '18px', padding: '28px 24px', width: '100%', maxWidth: '480px', boxShadow: '0 2px 12px rgba(27,36,32,0.06)', marginBottom: '16px' }
+  const card: React.CSSProperties = { backgroundColor: PAPER_2, border: `1px solid ${LINE}`, borderRadius: '18px', padding: '28px 24px', width: '100%', maxWidth: '480px', boxShadow: '0 2px 12px rgba(51,37,51,0.06)', marginBottom: '16px' }
   const inp: React.CSSProperties = { width: '100%', padding: '12px 14px', borderRadius: '10px', border: `1.5px solid ${LINE}`, fontSize: '15px', fontFamily: FONT_SANS, boxSizing: 'border-box' as const, marginBottom: '12px', color: INK, backgroundColor: PAPER_2 }
-  const btn: React.CSSProperties = { width: '100%', padding: '13px', backgroundColor: INK, color: PAPER_2, border: 'none', borderRadius: '10px', fontSize: '15px', fontWeight: 700, cursor: 'pointer', fontFamily: FONT_SANS }
+  const btn: React.CSSProperties = { width: '100%', padding: '13px', backgroundColor: ACCENT, color: PAPER_2, border: 'none', borderRadius: '10px', fontSize: '15px', fontWeight: 700, cursor: 'pointer', fontFamily: FONT_SANS }
 
   const categoriaPillBtn = (activa: boolean): React.CSSProperties => ({
     padding: '6px 13px',
@@ -362,13 +362,13 @@ export default function AgendaPublicaCliente({ profesionalIdProp }: { profesiona
                 width: '104px', height: '104px', borderRadius: '50%',
                 objectFit: 'cover',
                 border: `4px solid ${PAPER_2}`,
-                boxShadow: '0 4px 16px rgba(27,36,32,0.2)',
+                boxShadow: '0 4px 16px rgba(51,37,51,0.2)',
                 marginBottom: '12px',
               }}
             />
           )}
           {configNegocio?.nombre_negocio && (
-            <h1 style={{ color: INK, margin: '0 0 4px', fontSize: '22px', textAlign: 'center', fontFamily: FONT_SERIF, fontWeight: 600 }}>
+            <h1 style={{ color: INK, margin: '0 0 4px', fontSize: '22px', textAlign: 'center', fontFamily: FONT_SERIF, fontWeight: 700 }}>
               {configNegocio.nombre_negocio}
             </h1>
           )}
@@ -379,7 +379,7 @@ export default function AgendaPublicaCliente({ profesionalIdProp }: { profesiona
           )}
           {!agendaBloqueada && (
             <>
-              <h2 style={{ color: INK, margin: '4px 0 4px', fontSize: '16px', fontFamily: FONT_SERIF, fontWeight: 600 }}>Reservá tu turno</h2>
+              <h2 style={{ color: INK, margin: '4px 0 4px', fontSize: '16px', fontFamily: FONT_SERIF, fontWeight: 700 }}>Reservá tu turno</h2>
               <p style={{ color: MUTED, margin: 0, fontSize: '13px', textAlign: 'center' }}>Elegí el servicio, día y horario que más te convenga</p>
             </>
           )}
@@ -388,7 +388,7 @@ export default function AgendaPublicaCliente({ profesionalIdProp }: { profesiona
       {(agendaBloqueada || agendaPausadaManual) ? (
         <div style={{ ...card, textAlign: 'center' }}>
           <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '14px' }}><IconClosed /></div>
-          <h2 style={{ color: INK, marginTop: 0, fontSize: '17px', fontFamily: FONT_SERIF, fontWeight: 600 }}>Agenda no disponible temporalmente</h2>
+          <h2 style={{ color: INK, marginTop: 0, fontSize: '17px', fontFamily: FONT_SERIF, fontWeight: 700 }}>Agenda no disponible temporalmente</h2>
           <p style={{ color: MUTED, fontSize: '14px', margin: 0 }}>
             {agendaPausadaManual
               ? 'Por el momento no hay turnos disponibles. Volvé a intentarlo más tarde.'
@@ -399,7 +399,7 @@ export default function AgendaPublicaCliente({ profesionalIdProp }: { profesiona
       <>
       {paso === 'whatsapp' && (
         <div style={card}>
-          <h2 style={{ color: INK, marginTop: 0, fontSize: '17px', fontFamily: FONT_SERIF, fontWeight: 600 }}>Ingresá tu número de WhatsApp</h2>
+          <h2 style={{ color: INK, marginTop: 0, fontSize: '17px', fontFamily: FONT_SERIF, fontWeight: 700 }}>Ingresá tu número de WhatsApp</h2>
           <p style={{ color: MUTED, fontSize: '13px', marginBottom: '16px' }}>Lo usamos para identificarte. Si ya sos cliente, tomamos tus datos automáticamente.</p>
 
           <div style={{ display: 'flex', gap: '8px', marginBottom: '12px' }}>
@@ -444,7 +444,7 @@ export default function AgendaPublicaCliente({ profesionalIdProp }: { profesiona
       {paso === 'servicio' && (
         <div style={card}>
           <p style={{ color: SAGE, fontWeight: 700, fontSize: '14px', marginTop: 0 }}>¡Hola, {clienteNombre}!</p>
-          <h2 style={{ color: INK, marginTop: 0, fontSize: '17px', fontFamily: FONT_SERIF, fontWeight: 600 }}>Elegí el servicio</h2>
+          <h2 style={{ color: INK, marginTop: 0, fontSize: '17px', fontFamily: FONT_SERIF, fontWeight: 700 }}>Elegí el servicio</h2>
 
           {categoriasUnicasPublico.length > 0 && (
             <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '14px' }}>
@@ -462,7 +462,7 @@ export default function AgendaPublicaCliente({ profesionalIdProp }: { profesiona
               const seleccionado = servicioSeleccionado?.id === s.id
               return (
                 <div key={s.id} onClick={() => { setServicioSeleccionado(s); setPaso('fecha') }}
-                  style={{ border: `2px solid ${seleccionado ? INK : LINE}`, borderRadius: '12px', padding: '14px 16px', cursor: 'pointer', backgroundColor: seleccionado ? PAPER : PAPER_2 }}>
+                  style={{ border: `2px solid ${seleccionado ? ACCENT : LINE}`, borderRadius: '12px', padding: '14px 16px', cursor: 'pointer', backgroundColor: seleccionado ? PAPER : PAPER_2 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <span style={{ fontWeight: 600, color: INK, fontSize: '15px', fontFamily: FONT_SANS }}>{s.nombre}</span>
                     <span style={{ fontSize: '13px', color: MUTED }}>{s.duracion ?? 60} min{s.precio ? ` · $${s.precio}` : ''}</span>
@@ -485,7 +485,7 @@ export default function AgendaPublicaCliente({ profesionalIdProp }: { profesiona
       {paso === 'fecha' && (
         <div style={card}>
           <button onClick={() => setPaso('servicio')} style={{ background: 'none', border: 'none', color: BRASS, cursor: 'pointer', fontSize: '13px', padding: 0, marginBottom: '12px', fontWeight: 600, fontFamily: FONT_SANS }}>← Volver</button>
-          <h2 style={{ color: INK, marginTop: 0, fontSize: '17px', fontFamily: FONT_SERIF, fontWeight: 600 }}>{servicioSeleccionado?.nombre} · Elegí el día</h2>
+          <h2 style={{ color: INK, marginTop: 0, fontSize: '17px', fontFamily: FONT_SERIF, fontWeight: 700 }}>{servicioSeleccionado?.nombre} · Elegí el día</h2>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
             <button onClick={() => cambiarMes(-1)} disabled={anio === hoy.getFullYear() && mes === hoy.getMonth()} style={{ background: PAPER, border: `1px solid ${LINE}`, borderRadius: '8px', padding: '6px 14px', cursor: 'pointer', fontSize: '16px', color: INK }}>‹</button>
             <span style={{ fontWeight: 600, color: INK, fontFamily: FONT_SERIF }}>{MESES[mes]} {anio}</span>
@@ -503,7 +503,7 @@ export default function AgendaPublicaCliente({ profesionalIdProp }: { profesiona
               const pasado = f < hoyStr
               return (
                 <div key={i} onClick={() => { if (atendido) { setDiaSeleccionado(f); setPaso('horario') } }}
-                  style={{ textAlign: 'center', padding: '10px 4px', borderRadius: '8px', fontSize: '14px', fontWeight: seleccionado ? 700 : 400, cursor: atendido ? 'pointer' : 'default', backgroundColor: seleccionado ? INK : atendido ? PAPER : 'transparent', color: seleccionado ? PAPER_2 : pasado ? '#C7BFA9' : atendido ? INK : '#C7BFA9', border: atendido && !seleccionado ? `1px solid ${LINE}` : seleccionado ? `1px solid ${INK}` : '1px solid transparent' }}>
+                  style={{ textAlign: 'center', padding: '10px 4px', borderRadius: '8px', fontSize: '14px', fontWeight: seleccionado ? 700 : 400, cursor: atendido ? 'pointer' : 'default', backgroundColor: seleccionado ? ACCENT : atendido ? PAPER : 'transparent', color: seleccionado ? PAPER_2 : pasado ? APAGADO : atendido ? INK : APAGADO, border: atendido && !seleccionado ? `1px solid ${LINE}` : seleccionado ? `1px solid ${ACCENT}` : '1px solid transparent' }}>
                   {dia}
                 </div>
               )
@@ -516,7 +516,7 @@ export default function AgendaPublicaCliente({ profesionalIdProp }: { profesiona
       {paso === 'horario' && diaSeleccionado && (
         <div style={card}>
           <button onClick={() => { setPaso('fecha'); setHorarioSeleccionado(null) }} style={{ background: 'none', border: 'none', color: BRASS, cursor: 'pointer', fontSize: '13px', padding: 0, marginBottom: '12px', fontWeight: 600, fontFamily: FONT_SANS }}>← Volver</button>
-          <h2 style={{ color: INK, marginTop: 0, fontSize: '17px', textTransform: 'capitalize', fontFamily: FONT_SERIF, fontWeight: 600 }}>{labelFecha}</h2>
+          <h2 style={{ color: INK, marginTop: 0, fontSize: '17px', textTransform: 'capitalize', fontFamily: FONT_SERIF, fontWeight: 700 }}>{labelFecha}</h2>
           <p style={{ color: MUTED, fontSize: '13px', marginBottom: '16px' }}>Elegí un horario disponible</p>
           <div style={{ marginBottom: '20px' }}>
             {bloquesDelDia.map((bloque, idx) => {
@@ -535,7 +535,7 @@ export default function AgendaPublicaCliente({ profesionalIdProp }: { profesiona
                       const selec = slot === horarioSeleccionado
                       return (
                         <div key={slot} onClick={() => { if (libre) setHorarioSeleccionado(slot) }}
-                          style={{ textAlign: 'center', padding: '10px', borderRadius: '8px', fontSize: '14px', fontWeight: selec ? 700 : 500, cursor: libre ? 'pointer' : 'not-allowed', backgroundColor: selec ? INK : libre ? SAGE_BG : PAPER, color: selec ? PAPER_2 : libre ? SAGE : MUTED, border: selec ? `2px solid ${INK}` : libre ? `1px solid ${LINE}` : `1px solid ${LINE}`, textDecoration: !libre ? 'line-through' : 'none' }}>
+                          style={{ textAlign: 'center', padding: '10px', borderRadius: '8px', fontSize: '14px', fontWeight: selec ? 700 : 500, cursor: libre ? 'pointer' : 'not-allowed', backgroundColor: selec ? ACCENT : libre ? SAGE_BG : PAPER, color: selec ? PAPER_2 : libre ? SAGE : MUTED, border: selec ? `2px solid ${ACCENT}` : libre ? `1px solid ${LINE}` : `1px solid ${LINE}`, textDecoration: !libre ? 'line-through' : 'none' }}>
                           {slot}
                         </div>
                       )
@@ -561,7 +561,7 @@ export default function AgendaPublicaCliente({ profesionalIdProp }: { profesiona
       {paso === 'confirmado' && (
         <div style={{ ...card, textAlign: 'center' }}>
           <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '16px' }}><IconCheck /></div>
-          <h2 style={{ color: SAGE, marginTop: 0, fontSize: '20px', fontFamily: FONT_SERIF, fontWeight: 600 }}>¡Turno registrado!</h2>
+          <h2 style={{ color: SAGE, marginTop: 0, fontSize: '20px', fontFamily: FONT_SERIF, fontWeight: 700 }}>¡Turno registrado!</h2>
           <p style={{ color: INK, fontSize: '15px', marginBottom: '8px' }}><strong>{clienteNombre}</strong>, tu turno fue agendado para el</p>
           <div style={{ backgroundColor: SAGE_BG, borderRadius: '12px', padding: '14px', marginBottom: '20px' }}>
             <p style={{ margin: '0 0 4px', fontWeight: 700, color: INK, textTransform: 'capitalize', fontSize: '15px' }}>{labelFecha}</p>

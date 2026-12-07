@@ -13,7 +13,7 @@ export default async function LegacyPage({ searchParams }: { searchParams: Promi
   }
 
   return (
-    <div style={{ fontFamily: 'Arial', textAlign: 'center', padding: '60px 24px', color: '#6B7280' }}>
+    <div style={{ fontFamily: "var(--font-jakarta), 'Plus Jakarta Sans', sans-serif", textAlign: 'center', padding: '60px 24px', color: '#6d5d6d', backgroundColor: '#ffffff', minHeight: '100vh' }}>
       <p>El link no es válido. Pedile al profesional que te comparta su link correcto.</p>
     </div>
   )
