@@ -158,7 +158,7 @@ export default function TabAgenda({ userId, turnoResaltado, fechaInicial, onTurn
     const cargarDatos = async () => {
       const { data: dataClientes } = await supabase.from('clientes').select('id, nombre, whatsapp').eq('user_id', userId).order('nombre');
       if (dataClientes) setClientes(dataClientes);
-      const { data: dataServicios } = await supabase.from('servicios').select('id, nombre, duracion, precio, porcentaje_senia, categoria').order('nombre');
+      const { data: dataServicios } = await supabase.from('servicios').select('id, nombre, duracion, precio, porcentaje_senia, categoria').eq('user_id', userId).order('nombre');
       if (dataServicios) setServicios(dataServicios);
       if (userId) {
         const { data: dataDisp } = await supabase
@@ -183,16 +183,18 @@ export default function TabAgenda({ userId, turnoResaltado, fechaInicial, onTurn
 
   useEffect(() => {
   const cargarSesiones = async () => {
+    // Sin usuario todavía no se busca nada (evita traer turnos de otros)
+    if (!userId) return;
     setCargando(true);
     const primerDia = `${anio}-${String(mes + 1).padStart(2, '0')}-01`;
     const ultimoDia = new Date(anio, mes + 1, 0);
     const ultimoDiaStr = `${anio}-${String(mes + 1).padStart(2, '0')}-${String(ultimoDia.getDate()).padStart(2, '0')}`;
-    const { data } = await supabase.from('sesiones').select('*').gte('fecha', primerDia).lte('fecha', ultimoDiaStr).order('horario', { ascending: true });
+    const { data } = await supabase.from('sesiones').select('*').eq('user_id', userId).gte('fecha', primerDia).lte('fecha', ultimoDiaStr).order('horario', { ascending: true });
     if (data) setSesiones(data);
     setCargando(false);
   };
   cargarSesiones();
-}, [anio, mes]);
+}, [anio, mes, userId]);
 
   useEffect(() => {
     const cargarBloqueos = async () => {
@@ -379,10 +381,11 @@ const slotsVisibles = slotsDelDia.filter(slot => {
   };
 
   const recargar = async () => {
+    if (!userId) return;
     const primerDia = `${anio}-${String(mes + 1).padStart(2, '0')}-01`;
     const ultimoDia = new Date(anio, mes + 1, 0);
     const ultimoDiaStr = `${anio}-${String(mes + 1).padStart(2, '0')}-${String(ultimoDia.getDate()).padStart(2, '0')}`;
-    const { data } = await supabase.from('sesiones').select('*').gte('fecha', primerDia).lte('fecha', ultimoDiaStr).order('horario', { ascending: true });
+    const { data } = await supabase.from('sesiones').select('*').eq('user_id', userId).gte('fecha', primerDia).lte('fecha', ultimoDiaStr).order('horario', { ascending: true });
     if (data) setSesiones(data);
   };
 
@@ -395,7 +398,7 @@ const slotsVisibles = slotsDelDia.filter(slot => {
     }
     if (modoEdicion && sesionEditando.id) {
       const { id, ...datos } = sesionEditando;
-      await supabase.from('sesiones').update({ ...datos, duracion: duracionFinal }).eq('id', id);
+      await supabase.from('sesiones').update({ ...datos, duracion: duracionFinal }).eq('id', id).eq('user_id', userId);
     } else {
       const { id, ...datos } = sesionEditando;
       await supabase.from('sesiones').insert({ ...datos, duracion: duracionFinal, user_id: userId });
@@ -406,7 +409,7 @@ const slotsVisibles = slotsDelDia.filter(slot => {
 
   const eliminar = async (id: string) => {
     if (!confirm('¿Eliminar este turno?')) return;
-    await supabase.from('sesiones').delete().eq('id', id);
+    await supabase.from('sesiones').delete().eq('id', id).eq('user_id', userId);
     setSesiones((prev) => prev.filter((s) => s.id !== id));
   };
 
@@ -414,13 +417,13 @@ const slotsVisibles = slotsDelDia.filter(slot => {
     const fp = window.prompt('¿Cómo se cobra la diferencia? efectivo / transferencia');
     if (!fp) return;
     const hoyFecha = new Date().toISOString().split('T')[0];
-    await supabase.from('sesiones').update({ cobrado: true, forma_pago_cobro: fp, fecha_cobro: hoyFecha }).eq('id', s.id);
+    await supabase.from('sesiones').update({ cobrado: true, forma_pago_cobro: fp, fecha_cobro: hoyFecha }).eq('id', s.id).eq('user_id', userId);
     await recargar();
   };
 
   const confirmarSeniaRecibida = async (s: Sesion) => {
   const hoy = new Date().toISOString().split('T')[0];
-  await supabase.from('sesiones').update({ estado: 'confirmado', fecha_senia: hoy }).eq('id', s.id);
+  await supabase.from('sesiones').update({ estado: 'confirmado', fecha_senia: hoy }).eq('id', s.id).eq('user_id', userId);
   await recargar();
 };
 
