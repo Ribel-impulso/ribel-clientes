@@ -243,12 +243,24 @@ if (config?.nombre_negocio) setNombreNegocio(config.nombre_negocio)
   }
 
   async function cargarSesiones(uid: string, mes?: string) {
-    const { data } = await supabase
-      .from('sesiones')
-      .select('*, clientes(nombre)')
-      .eq('user_id', uid)
-      .order('fecha', { ascending: false })
-    setSesiones(data || [])
+    // Supabase devuelve como máximo 1000 turnos por consulta. Las usuarias con
+    // muchos turnos perdían los más viejos (y con ellos los meses anteriores),
+    // así que se traen de a 1000 hasta tenerlos todos.
+    const PAGINA = 1000
+    const todas: any[] = []
+    for (let desde = 0; ; desde += PAGINA) {
+      const { data, error } = await supabase
+        .from('sesiones')
+        .select('*, clientes(nombre)')
+        .eq('user_id', uid)
+        .order('fecha', { ascending: false })
+        .order('id', { ascending: true })
+        .range(desde, desde + PAGINA - 1)
+      if (error || !data) break
+      todas.push(...data)
+      if (data.length < PAGINA) break
+    }
+    setSesiones(todas)
   }
 
   async function cargarServicios(uid: string) {
@@ -409,25 +421,29 @@ if (config?.nombre_negocio) setNombreNegocio(config.nombre_negocio)
 }
 
   // La seña impacta en el mes de su fecha_senia
-  const totalEfectivo = sesiones.reduce((sum, s) => {
+  // Ingresos por turnos de un mes cualquiera (se usa en Turnos y en Finanzas)
+  const efectivoDelMes = (mesX: string) => sesiones.reduce((sum, s) => {
   const yaPaso = new Date(`${s.fecha}T${s.horario || '23:59'}`) <= new Date()
-  const enMes = s.fecha?.startsWith(mesSeleccionado)
+  const enMes = s.fecha?.startsWith(mesX)
   const m1 = enMes && yaPaso && s.forma_pago?.toLowerCase() === 'efectivo' && !s.monto_senia ? (s.monto || 0) : 0
   const m2 = enMes && yaPaso && s.forma_pago2?.toLowerCase() === 'efectivo' ? (s.monto2 || 0) : 0
-  const cobro = s.forma_pago_cobro?.toLowerCase() === 'efectivo' && s.fecha_cobro?.startsWith(mesSeleccionado) ? ((s.monto || 0) - (s.monto_senia || 0)) : 0
-  const senia = s.fecha_senia?.startsWith(mesSeleccionado) && s.monto_senia ? s.monto_senia : 0
+  const cobro = s.forma_pago_cobro?.toLowerCase() === 'efectivo' && s.fecha_cobro?.startsWith(mesX) ? ((s.monto || 0) - (s.monto_senia || 0)) : 0
+  const senia = s.fecha_senia?.startsWith(mesX) && s.monto_senia ? s.monto_senia : 0
   return sum + m1 + m2 + cobro
 }, 0)
 
-  const totalTransferencia = sesiones.reduce((sum, s) => {
-  const enMes = s.fecha?.startsWith(mesSeleccionado)
+  const transferenciaDelMes = (mesX: string) => sesiones.reduce((sum, s) => {
+  const enMes = s.fecha?.startsWith(mesX)
   const yaPaso = new Date(`${s.fecha}T${s.horario || '23:59'}`) <= new Date()
   const m1 = enMes && yaPaso && s.forma_pago?.toLowerCase() === 'transferencia' && !s.monto_senia ? (s.monto || 0) : 0
   const m2 = enMes && yaPaso && s.forma_pago2?.toLowerCase() === 'transferencia' ? (s.monto2 || 0) : 0
-  const cobro = s.forma_pago_cobro?.toLowerCase() === 'transferencia' && s.fecha_cobro?.startsWith(mesSeleccionado) ? ((s.monto || 0) - (s.monto_senia || 0)) : 0
-  const senia = s.estado === 'confirmado' && s.monto_senia && s.fecha_senia?.startsWith(mesSeleccionado) ? s.monto_senia : 0
+  const cobro = s.forma_pago_cobro?.toLowerCase() === 'transferencia' && s.fecha_cobro?.startsWith(mesX) ? ((s.monto || 0) - (s.monto_senia || 0)) : 0
+  const senia = s.estado === 'confirmado' && s.monto_senia && s.fecha_senia?.startsWith(mesX) ? s.monto_senia : 0
   return sum + m1 + m2 + cobro + senia
 }, 0)
+
+  const totalEfectivo = efectivoDelMes(mesSeleccionado)
+  const totalTransferencia = transferenciaDelMes(mesSeleccionado)
 
   const totalCuentaCorriente = sesiones.reduce((sum, s) => {
     const fp = s.forma_pago?.toLowerCase().replace(' ', '_')
@@ -438,7 +454,9 @@ if (config?.nombre_negocio) setNombreNegocio(config.nombre_negocio)
   }, 0)
 
   const totalMes = totalEfectivo + totalTransferencia
-  const totalIngresos = gastos.filter(g => g.tipo === 'ingreso').reduce((sum, g) => sum + (g.monto || 0), 0) + totalMes + totalCuentaCorriente
+  // Finanzas: los turnos se suman según el mes elegido en Finanzas
+  const totalMesFinanzas = efectivoDelMes(mesGastos) + transferenciaDelMes(mesGastos)
+  const totalIngresos = gastos.filter(g => g.tipo === 'ingreso').reduce((sum, g) => sum + (g.monto || 0), 0) + totalMesFinanzas + totalCuentaCorriente
   const totalEgresos = gastos.filter(g => g.tipo === 'egreso').reduce((sum, g) => sum + (g.monto || 0), 0)
   const balanceNeto = totalIngresos - totalEgresos
 
